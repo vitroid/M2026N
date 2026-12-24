@@ -3,8 +3,8 @@
 
 artifact:
   id: "M2026N"
-  title: "Three-Structure Coexistence and Gas-Liquefaction Effects in Binary CO2 + CH3CF3 Clathrate Hydrates"
-  version: "0.1.0"
+  title: "Three-Structure Coexistence and Gas-Liquefaction Effects in Binary CHF3 + CH3CF3 Clathrate Hydrates"
+  version: "2.0.0"
   authors:
     - "Masakazu Matsumoto"
   repository_url: "https://github.com/vitroid/M2026N"
@@ -23,64 +23,62 @@ assumptions:
   - id: A1
     statement: >-
       Single-occupancy 9-cage Wyckoff-resolved van der Waals--Platteeuw (vdWP)
-      statistical thermodynamics for CS-I (46 H2O: 2xCS1_12, 6xCS1_14), TS-I
-      (172 H2O: 8xTS1_12a, 2xTS1_12b, 8xTS1_14i, 8xTS1_14j, 4xTS1_15), and
-      CS-II (136 H2O: 16xCS2_12, 8xCS2_16), with HS-I (80 H2O) verified as a
+      statistical thermodynamics for CS-I (46 H2O), TS-I (172 H2O: 8i/8j split
+      5^12 6^2 cages), and CS-II (136 H2O), with HS-I (80 H2O) verified as a
       competing metastable check phase on rigid TIP4P/Ice lattices.
     scope: "Valid for rigid neutral guest molecules with negligible double occupancy."
   - id: A2
     statement: >-
       Empty-hydrate molar volumes V_m^S are treated as pressure-independent
       constants in mu_e^S(P) = mu_e^S(P0) + V_m^S (P - P0) (P0 = 5.0 MPa),
-      mapped algebraically onto vdwp.models.StructureParams with water_phase='auto'
-      to switch automatically between ice Ih and liquid water at T_ice(P).
-    scope: "Accurate in 10--200 bar target window; ignores differential compressibility."
+      with water_phase='auto' switching between ice Ih and liquid water at T_ice(P).
+    scope: "Accurate in 3--350 bar target window; ignores differential compressibility."
   - id: A3
     statement: >-
       Guest fluid fugacities and binary vapor--liquid equilibrium (VLE) gas
-      liquefaction are modeled using the Peng--Robinson equation of state
-      (PR-EOS) with NIST critical constants, baseline k_ij = 0, and exact lower
-      convex-hull clipping of the molar Gibbs energy y1 ln f1 + y2 ln f2 down
-      to narrow-lens widths dy >= 1e-4.
+      liquefaction are modeled using PR-EOS with NIST critical constants,
+      baseline k_ij = 0, and exact lower convex-hull clipping down to dy >= 1e-4.
     scope: "Reproduces pure/binary condensation envelopes qualitatively; binary k_ij = 0."
   - id: A4
     statement: >-
-      Configurational cage free energies f_{i,c}(T) are interpolated by
-      CubicSpline over the M2026D 255--285 K dataset with single-point 273.15 K
-      experimental P_diss anchors (delta_f_CO2 = -3.8923 kJ/mol,
-      delta_f_CH3CF3 = -8.9075 kJ/mol) and zero mixture-fitted parameters.
-    scope: "Spline interpolation is exact inside 255--285 K; extrapolation outside this window is approximate."
+      Configurational cage free energies f_{k,c}(T) are interpolated by
+      CubicSpline over M2026D's high-precision OPLS_base 265.00--293.16 K dataset
+      (262,144 samples x 4 replicates) with single-point experimental Q2/P_diss
+      anchors and zero mixture-fitted parameters.
+    scope: "Spline interpolation is exact inside 265.00--293.16 K; extrapolation below 265 K is linear-like."
   - id: A5
     statement: >-
       Aqueous guest solubility is neglected (pure water/ice activity a_w = 1).
-    scope: "Standard vdWP approximation for sparingly soluble guests; CO2 dissolution can slightly depress T_diss."
+    scope: "Well justified for sparingly soluble CHF3 and C2H6; less accurate for CO2 and N2O."
 
 models:
-  - id: "m2026d_9cage_tip4pice"
-    description: "9-cage Wyckoff-resolved TIP4P/Ice + OPLS-AA configurational free energies for CO2 and CH3CF3 (255--285 K)"
+  - id: "m2026d_9cage_tip4pice_hq"
+    description: "High-precision 9-cage Wyckoff TIP4P/Ice + OPLS-AA configurational free energies for CHF3, CH3CF3, C2H6, N2O, and CO2 (265.00--293.16 K)"
     provenance: "literature"
-    caveat: "Extracted from M2026D results/temperature_dependence.json (rigid TIP4P/Ice, OPLS-AA)."
+    caveat: "Extracted from M2026D/results/japan_candidates_9cage_models.json (OPLS_base)."
     parameters:
-      temps_min_K: 255.0
-      temps_max_K: 285.0
+      temps_min_K: 265.0
+      temps_max_K: 293.16
       n_cages: 9
-  - id: "pure_pdiss_anchors_273K"
-    description: "Uniform pure-component cage free-energy shifts delta_f_k anchored at 273.15 K"
+  - id: "pure_anchors"
+    description: "Uniform pure-component cage free-energy shifts delta_f_k anchored to single literature invariant points"
     provenance: "fitted"
-    caveat: "Single experimental P_diss anchor per pure guest; zero mixture-fitted parameters."
+    caveat: "Zero mixture-fitted parameters."
     parameters:
-      CO2_exp_pdiss_273K_bar: 12.56
-      CO2_delta_f_kj: -3.8922823739977717
-      CH3CF3_exp_pdiss_273K_bar: 0.841
-      CH3CF3_delta_f_kj: -8.907548199182594
+      CHF3_Q2_T_K: 292.25
+      CHF3_Q2_P_bar: 40.70
+      CHF3_delta_f_kj: -7.3862
+      CH3CF3_Q2_T_K: 283.33
+      CH3CF3_Q2_P_bar: 8.38
+      CH3CF3_delta_f_kj: -8.8982
   - id: "pr_eos_nist_vle"
     description: "Peng--Robinson EOS with NIST critical constants and narrow-lens convex-hull VLE solver"
     provenance: "literature"
     caveat: "Baseline k_ij = 0; detects VLE lenses down to dy >= 1e-4."
     parameters:
-      CO2_Tc_K: 304.13
-      CO2_Pc_MPa: 7.377
-      CO2_omega: 0.2239
+      CHF3_Tc_K: 299.29
+      CHF3_Pc_MPa: 4.832
+      CHF3_omega: 0.2630
       CH3CF3_Tc_K: 345.86
       CH3CF3_Pc_MPa: 3.761
       CH3CF3_omega: 0.2615
@@ -88,137 +86,136 @@ models:
 
 claims:
   - id: C1
-    title: "Exact reproduction of M2026D pure anchors, empty-hydrate mapping, and 100 bar transitions"
+    title: "Exact reproduction of M2026D pure Q2 anchors and TIP4P/Ice empty-hydrate mapping"
     statement: >-
       The algebraic TIP4P/Ice StructureParams mapping reproduces M2026D's
-      mu_e^S(P) - mu_w^W(T, P) to < 1e-10 kJ/mol across 255--285 K and 15--200 bar,
-      matches pure 273.15 K P_diss for CO2 (12.56 bar, CS-I) and CH3CF3 (0.841 bar,
-      CS-II), and reproduces the 273.15 K / 100 bar transitions CS-I -> TS-I (~0.312)
-      -> CS-II (~0.543).
+      mu_e^S(P) - mu_w^W(T, P) to < 1e-10 kJ/mol across 265--293 K and 5--200 bar,
+      and matches pure Q2 anchors for CHF3 (292.25 K, 40.70 bar, CS-I) and
+      CH3CF3 (283.33 K, 8.38 bar, CS-II) to < 0.01 kJ/mol.
     verification_test: "tests/test_claims.py::TestTS1Claims::test_C1_m2026d_exact_reproduction"
     evidence_file: "ts1_phase.py"
     expected_invariants:
       - metric: "empty_hydrate_mapping_max_err_kj"
         value: 0.0
         tol: 1.0e-10
-      - metric: "CO2_P_diss_273K_bar"
-        value: 12.56
-        tol: 0.05
-      - metric: "CH3CF3_P_diss_273K_bar"
-        value: 0.841
+      - metric: "CHF3_Q2_phi_kj"
+        value: 0.0
+        tol: 0.01
+      - metric: "CH3CF3_Q2_phi_kj"
+        value: 0.0
         tol: 0.01
 
   - id: C2
-    title: "Gas liquefaction converts monotonic ideal-gas CS-I->TS-I into eutectic CS-I->TS-I->CS-II"
+    title: "Gas liquefaction suppresses CS-II -> TS-I and preserves three-structure coexistence up to 320.79 bar"
     statement: >-
-      For P >= 40 bar, ideal-gas mixtures yield a monotonic CS-I -> TS-I
-      dissociation ridge, whereas PR-EOS fugacity capping and binary VLE restore
-      CS-II at high y2 up to 309.26 bar and produce a eutectic-valley CS-I -> TS-I -> CS-II
-      ridge for 40--300 bar (at 100 bar: Q1 at y2=0.3198, T=280.86 K; Q2 at y2=0.4076,
-      T=281.06 K). Above 309.26 bar (e.g. 350 bar), pure CH3CF3 forms TS-I on the
-      dissociation ridge (at 273.15 K this transition occurs at 212.21 bar).
-    verification_test: "tests/test_claims.py::TestTS1Claims::test_C2_liquefaction_eutectic_conversion"
-    evidence_file: "results/ch3cf3_co2_summary.json"
+      For P >= 35 bar, ideal-gas mixtures yield a monotonic CS-I -> TS-I ridge,
+      whereas PR-EOS fugacity capping holds pure CH3CF3 T_diss(1) near 283.4 K,
+      pushing the pure CH3CF3 CS-II -> TS-I transition to 320.79 bar on the ridge
+      (223.86 bar at 273.15 K) and preserving CS-I -> TS-I -> CS-II across 10--300 bar.
+    verification_test: "tests/test_claims.py::TestTS1Claims::test_C2_liquefaction_preservation"
+    evidence_file: "results/ch3cf3_chf3_summary.json"
     expected_invariants:
-      - metric: "100bar_ideal_seq"
+      - metric: "50bar_ideal_seq"
         value: ["CS1", "TS1"]
-      - metric: "100bar_eos_seq"
+      - metric: "50bar_eos_seq"
         value: ["CS1", "TS1", "CS2"]
       - metric: "350bar_eos_seq"
         value: ["CS1", "TS1"]
       - metric: "pure_ch3cf3_ts1_P_273K_bar"
-        value: 212.21
+        value: 223.86
         tol: 0.5
       - metric: "pure_ch3cf3_ts1_P_ridge_bar"
-        value: 309.26
+        value: 320.79
         tol: 0.5
 
   - id: C3
-    title: "Interior 3-hydrate triple point (CS-I+TS-I+CS-II) and 5-phase quintuple point"
+    title: "Ultra-low-pressure 5-phase quintuple point (5.22 bar) and closed 50 bar 3-hydrate prism"
     statement: >-
-      Below T_4ph(W+CS-I+TS-I+CS-II) = 277.37 K at 100 bar, an interior 3-hydrate
-      triple point exists (at 273.15 K: f1=1.4081 MPa, f2=0.1434 MPa,
-      Phi=-0.0802 kJ/mol, |Phi_a - Phi_b| < 1e-9 kJ/mol) forming a CS-I+TS-I+CS-II
-      tie-triangle. The W-rich and F-rich triple-point boundaries cross at a
-      5-phase quintuple point (W+CS-I+TS-I+CS-II+F) at P ≈ 25.99 bar, T ≈ 279.39 K.
+      In CHF3 + CH3CF3, the 3-hydrate tie-triangle opens at a 5-phase quintuple
+      point at P ≈ 5.22 bar, T ≈ 276.18 K and closes on T_ice at P ≈ 164.73 bar,
+      T ≈ 271.95 K. At 50 bar, both water-side 4-phase boundaries lie inside a
+      single 3D diagram (T_4ph_lo = 256.88 K, T_4ph_hi = 275.00 K).
     verification_test: "tests/test_claims.py::TestTS1Claims::test_C3_triple_and_quintuple_points"
-    evidence_file: "results/ch3cf3_co2_summary.json"
+    evidence_file: "results/ch3cf3_chf3_summary.json"
     expected_invariants:
       - metric: "quintuple_P_bar"
-        value: 25.99
-        tol: 0.15
-      - metric: "quintuple_T_K"
-        value: 279.39
+        value: 5.22
         tol: 0.10
-      - metric: "100bar_T_4ph_water_hi_K"
-        value: 277.37
+      - metric: "quintuple_T_K"
+        value: 276.18
+        tol: 0.10
+      - metric: "triple_arch_apex_P_bar"
+        value: 164.73
+        tol: 0.5
+      - metric: "50bar_T_4ph_water_hi_K"
+        value: 275.00
         tol: 0.10
 
   - id: C4
-    title: "VLE liquefaction crease sweeps CS-I -> TS-I -> CS-II (20 bar) and coexists with TS-I valley (40 bar)"
+    title: "VLE plateau traverses CS-II (10 bar) -> TS-I (15 bar) -> CS-I (20 bar)"
     statement: >-
-      At 20 bar, TS-I is submerged below the 3-phase ridge (CS-I->CS-II, wide
-      4-phase VLE plateau at T=282.10 K, y2 in [0.323, 0.607]), while the 3-phase
-      VLE crease (H+V+L) sweeps continuously across CS-I -> TS-I (270 K) -> CS-II.
-      At 40 bar, a CO2-side VLE plateau (CS-I, T=281.88 K, y2 in [0.034, 0.079])
-      coexists with the TS-I eutectic valley (280.14--280.20 K).
-    verification_test: "tests/test_claims.py::TestTS1Claims::test_C4_vle_regimes_20bar_40bar"
-    evidence_file: "results/ch3cf3_co2_summary.json"
+      The 4-phase VLE plateau (W + H + V + L) sits on CS-II at 10 bar (282.95 K),
+      directly on TS-I at 15 bar (283.46 K, y2 in [0.448, 0.678]), and on CS-I
+      at 20 bar (286.21 K). At 10 bar, the 3D VLE crease traverses CS-I -> TS-I
+      (273.15 K) -> CS-II.
+    verification_test: "tests/test_claims.py::TestTS1Claims::test_C4_vle_plateau_traversal"
+    evidence_file: "results/ch3cf3_chf3_summary.json"
     expected_invariants:
-      - metric: "20bar_vle_crease_sequence"
+      - metric: "10bar_vle_crease_sequence"
         value: ["CS1", "TS1", "CS2"]
-      - metric: "20bar_270K_crease_structure"
+      - metric: "10bar_vle_plateau_structure"
+        value: "CS2"
+      - metric: "15bar_vle_plateau_structure"
         value: "TS1"
-      - metric: "40bar_vle_plateau_structure"
+      - metric: "20bar_vle_plateau_structure"
         value: "CS1"
 
   - id: C5
-    title: "Water-ratio (r)-driven conversion into 100% single-phase TS-I"
+    title: "Water-ratio (r)-driven conversion into 100% single-phase TS-I at 50 bar"
     statement: >-
-      At 100 bar, 273.15 K, and fixed hydrate composition z2 = 0.42, decreasing
-      water content (increasing r from 0.050 to 0.138) drives the equilibrium
-      assemblage through W+CS-I+CS-II -> CS-I+CS-II -> CS-I+TS-I+CS-II ->
-      TS-I+CS-II -> pure TS-I (entering single-phase TS-I at r ≈ 0.1253).
+      At 50 bar, 273.15 K, and z2 = 0.50, decreasing water content (increasing r
+      from 0.050 to 0.130) drives W+CS-I+CS-II -> CS-I+CS-II -> CS-I+TS-I+CS-II ->
+      TS-I+CS-II -> pure TS-I (entering single-phase TS-I at r ≈ 0.1163).
     verification_test: "tests/test_claims.py::TestTS1Claims::test_C5_water_ratio_ts1_conversion"
-    evidence_file: "results/ch3cf3_co2_summary.json"
+    evidence_file: "results/ch3cf3_chf3_summary.json"
     expected_invariants:
       - metric: "max_ts1_water_fraction"
         value: 1.0
         tol: 1.0e-6
       - metric: "r_enter_pure_ts1"
-        value: 0.1253
+        value: 0.1163
         tol: 0.002
 
   - id: C6
-    title: "High-pressure re-entrant triple point in ice Ih and strict HS-I metastability"
+    title: "HS-I metastability and 4-partner ranking favoring CHF3 + CH3CF3"
     statement: >-
-      Due to V_m(CS-II) > V_m(TS-I) > V_m(CS-I), the 3-hydrate triple-point
-      stability window closes inside the ice Ih region at high pressure
-      (T_w_lo = 243.94 K at 100 bar, 255.06 K at 200 bar), forming a closed arch
-      with its apex on T_ice at P ≈ 338.16 bar, T ≈ 270.67 K. Competing HS-I
-      remains metastable by at least +0.1510 kJ/mol across 15--350 bar and
-      250--283 K (+0.1864 kJ/mol at the 100 bar, 273.15 K triple point).
-    verification_test: "tests/test_claims.py::TestTS1Claims::test_C6_reentrance_and_hs1_metastability"
-    evidence_file: "results/ch3cf3_co2_summary.json"
+      Competing HS-I stays metastable by at least +0.1413 kJ/mol across 5--350 bar
+      and 255--290 K (+0.1675 kJ/mol at 50 bar, 273.15 K). Among CHF3, C2H6, N2O,
+      and CO2 paired with CH3CF3, CHF3 yields the lowest quintuple pressure
+      (5.22 vs. 9.52, 17.72, 52.11 bar), lowest arch apex (164.73 vs. 250.23,
+      297.10, 409.57 bar), a direct 15 bar TS-I VLE plateau, and full GAFF+1%
+      survival (19.3% at 200 bar vs. 0.0% for CO2).
+    verification_test: "tests/test_claims.py::TestTS1Claims::test_C6_hs1_and_partner_comparison"
+    evidence_file: "results/ch3cf3_chf3_summary.json"
     expected_invariants:
-      - metric: "200bar_T_water_lo_K"
-        value: 255.06
-        tol: 0.25
-      - metric: "triple_arch_apex_P_bar"
-        value: 338.16
-        tol: 0.5
       - metric: "hs1_min_margin_kj"
-        value: 0.1510
+        value: 0.1413
         tol: 0.02
+      - metric: "co2_gaff_exp1pct_200bar_width_pct"
+        value: 0.0
+        tol: 1.0e-6
+      - metric: "chf3_mc_p_pos"
+        value: 1.0
+        tol: 1.0e-6
 
 non_claims:
   - id: NC1
-    statement: "No experimental PXRD or diffraction confirmation of TS-I in CO2 + CH3CF3 is claimed."
+    statement: "No experimental PXRD or diffraction confirmation of TS-I in CHF3 + CH3CF3 is claimed."
   - id: NC2
     statement: "Rigid nonpolarizable TIP4P/Ice lattices and constant V_m^S neglect guest-induced lattice distortion and differential compressibility."
   - id: NC3
     statement: "Binary PR-EOS calculations use baseline k_ij = 0; quantitative VLE boundaries can shift slightly with fitted k_ij."
   - id: NC4
-    statement: "Aqueous guest solubility (notably CO2 dissolution reducing water activity a_w < 1) is not included."
+    statement: "Aqueous guest solubility (lowering water activity a_w < 1) is not included."
   - id: NC5
     statement: "Mole fractions y2 are equilibrium guest-fluid compositions, not closed-cell overall feed compositions."

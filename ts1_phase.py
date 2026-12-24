@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Grand-potential 3-structure (CS-I / TS-I / CS-II) + binary VLE solver for CO2 + CH3CF3.
+"""Grand-potential 3-structure (CS-I / TS-I / CS-II) + binary VLE solver for TS-I-forming mixtures.
 
-Built on the ``vdwp`` thermodynamic library and M2026D's 9-cage Wyckoff-resolved
-TIP4P/Ice + OPLS-AA configurational free energies (with single-point 273.15 K
-experimental P_diss anchors and zero mixture-fitted parameters).
+Built on the ``vdwp`` thermodynamic library and M2026D's high-precision 9-cage
+Wyckoff-resolved TIP4P/Ice + OPLS-AA configurational free energies (with single-point
+experimental Q2/P_diss anchors and zero mixture-fitted parameters). Default primary
+pair: CHF3 (HFC-23) + CH3CF3 (HFC-143a).
 
 Key features:
   - Exact algebraic mapping to M2026D's TIP4P/Ice empty-hydrate scale (P0 = 5.0 MPa)
@@ -39,7 +40,7 @@ from vdwp.models import GuestParams, SI_PP72, StructureParams
 Float64Array = NDArray[np.float64]
 
 ROOT_DIR = Path(__file__).resolve().parent
-DEFAULT_DATA_PATH = ROOT_DIR / "data" / "m2026d_ch3cf3_co2_cages.json"
+DEFAULT_DATA_PATH = ROOT_DIR / "data" / "m2026d_ch3cf3_chf3_cages.json"
 
 P0_TIP4PICE_PA = 5.0e6  # 5.0 MPa reference pressure of TIP4P/Ice data in vdwp.crystals
 VM_EMPTY_CM3: dict[str, float] = {
@@ -55,16 +56,20 @@ STRUCT_PAIRS: tuple[tuple[str, str], ...] = (
 
 
 @dataclass(frozen=True)
-class CH3CF3CO2Model:
-    """Self-contained M2026D 9-cage Wyckoff thermodynamic model for CO2 + CH3CF3."""
+class BinaryTS1Model:
+    """Self-contained M2026D 9-cage Wyckoff thermodynamic model for binary TS-I mixtures."""
 
-    guests: tuple[GuestParams, GuestParams]  # (CO2, CH3CF3)
+    guests: tuple[GuestParams, GuestParams]  # (partner, CH3CF3)
     structures: tuple[StructureParams, StructureParams, StructureParams]  # (CS1, TS1, CS2)
     hs1_structure: StructureParams
     cage_free_energies: dict[str, Any]
     hs1_cage_free_energies: dict[str, Any]
-    anchors_273K: dict[str, dict[str, Any]]
+    anchors: dict[str, dict[str, Any]]
     raw_data: dict[str, Any]
+
+    @property
+    def pair_label(self) -> str:
+        return f"{self.guests[0].name} + {self.guests[1].name}"
 
     def make_system(
         self,
@@ -117,31 +122,35 @@ def _make_tip4pice_structure(
     )
 
 
-def build_ch3cf3_co2_model(data_path: Path | str = DEFAULT_DATA_PATH) -> CH3CF3CO2Model:
+def build_pair_model(
+    partner: str = "CHF3",
+    data_path: Path | str = DEFAULT_DATA_PATH,
+    host_guest: str = "CH3CF3",
+) -> BinaryTS1Model:
     """Load M2026D 9-cage data and build CubicSpline cage free-energy interpolators."""
     path = Path(data_path)
     raw = json.loads(path.read_text(encoding="utf-8"))
     temps = np.array(raw["temps_K"], dtype=np.float64)
-    anchors = raw["anchors_273K"]
+    anchors = raw["anchors"]
     eos_cc = raw["eos_critical_constants"]
 
-    co2 = GuestParams(
-        name="CO2",
+    g1 = GuestParams(
+        name=partner,
         a=0.0,
         sigma=3.5,
         eps_k=150.0,
-        Tc=float(eos_cc["CO2"]["Tc_K"]),
-        Pc=float(eos_cc["CO2"]["Pc_Pa"]),
-        omega=float(eos_cc["CO2"]["omega"]),
+        Tc=float(eos_cc[partner]["Tc_K"]),
+        Pc=float(eos_cc[partner]["Pc_Pa"]),
+        omega=float(eos_cc[partner]["omega"]),
     )
-    hfc = GuestParams(
-        name="CH3CF3",
+    g2 = GuestParams(
+        name=host_guest,
         a=0.0,
         sigma=3.5,
         eps_k=150.0,
-        Tc=float(eos_cc["CH3CF3"]["Tc_K"]),
-        Pc=float(eos_cc["CH3CF3"]["Pc_Pa"]),
-        omega=float(eos_cc["CH3CF3"]["omega"]),
+        Tc=float(eos_cc[host_guest]["Tc_K"]),
+        Pc=float(eos_cc[host_guest]["Pc_Pa"]),
+        omega=float(eos_cc[host_guest]["omega"]),
     )
 
     cs1 = _make_tip4pice_structure("CS1", 46.0, {"CS1_12": 2.0, "CS1_14": 6.0})
@@ -155,8 +164,8 @@ def build_ch3cf3_co2_model(data_path: Path | str = DEFAULT_DATA_PATH) -> CH3CF3C
         "HS1", 80.0, {"CS1_12": 6.0, "CS1_14": 4.0, "TS1_15": 4.0}
     )
 
-    splines: dict[str, dict[str, CubicSpline]] = {"CO2": {}, "CH3CF3": {}}
-    for mol in ("CO2", "CH3CF3"):
+    splines: dict[str, dict[str, CubicSpline]] = {partner: {}, host_guest: {}}
+    for mol in (partner, host_guest):
         df = float(anchors[mol]["delta_f_kj"])
         for ck in raw["cages"]:
             vals = np.array(
@@ -168,26 +177,31 @@ def build_ch3cf3_co2_model(data_path: Path | str = DEFAULT_DATA_PATH) -> CH3CF3C
     def _build_cfe_for(struct: StructureParams) -> dict[str, dict[str, Any]]:
         out: dict[str, dict[str, Any]] = {}
         for ck in struct.cage_counts:
-            cs_co2 = splines["CO2"][ck]
-            cs_hfc = splines["CH3CF3"][ck]
+            cs_g1 = splines[partner][ck]
+            cs_g2 = splines[host_guest][ck]
             out[ck] = {
-                "CO2": (lambda T, cs=cs_co2: float(cs(T))),
-                "CH3CF3": (lambda T, cs=cs_hfc: float(cs(T))),
+                partner: (lambda T, cs=cs_g1: float(cs(T))),
+                host_guest: (lambda T, cs=cs_g2: float(cs(T))),
             }
         return out
 
     cfe = {s.name: _build_cfe_for(s) for s in (cs1, ts1, cs2)}
     hs1_cfe = {hs1.name: _build_cfe_for(hs1)}
 
-    return CH3CF3CO2Model(
-        guests=(co2, hfc),
+    return BinaryTS1Model(
+        guests=(g1, g2),
         structures=(cs1, ts1, cs2),
         hs1_structure=hs1,
         cage_free_energies=cfe,
         hs1_cage_free_energies=hs1_cfe,
-        anchors_273K=anchors,
+        anchors=anchors,
         raw_data=raw,
     )
+
+
+def build_ch3cf3_chf3_model(data_path: Path | str = DEFAULT_DATA_PATH) -> BinaryTS1Model:
+    """Build the default CHF3 (HFC-23) + CH3CF3 (HFC-143a) 9-cage Wyckoff model."""
+    return build_pair_model("CHF3", data_path=data_path)
 
 
 # ---------------------------------------------------------------------------
@@ -443,7 +457,7 @@ class ThreeStructRidgeResult:
 
 def compute_three_struct_ridge(
     P_Pa: float,
-    model: CH3CF3CO2Model,
+    model: BinaryTS1Model,
     *,
     use_eos: bool = True,
     n_y: int = 140,
@@ -699,7 +713,7 @@ class TripleHydratePoint:
 def solve_triple_hydrate_point(
     T: float,
     P_Pa: float,
-    model: CH3CF3CO2Model,
+    model: BinaryTS1Model,
     *,
     use_eos: bool = True,
     fc: FluidCurve | None = None,
@@ -771,7 +785,7 @@ class TriplePointLocus:
 
 def trace_triple_point_locus(
     P_bar_grid: NDArray[np.float64],
-    model: CH3CF3CO2Model,
+    model: BinaryTS1Model,
     *,
     use_eos: bool = True,
     T_min: float = 240.0,
@@ -922,7 +936,7 @@ class ThreeStructSlice:
 def extract_three_struct_slice(
     T: float,
     P_Pa: float,
-    model: CH3CF3CO2Model,
+    model: BinaryTS1Model,
     *,
     use_eos: bool = True,
     n_theta: int = 320,

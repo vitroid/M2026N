@@ -30,7 +30,7 @@
 flowchart TD
     subgraph S0["Stage 0: 固定データ・事前較正（最初に 1 回だけ）"]
         D1["9 ケージ配置自由エネルギー f_{k,c}(T) (255-285 K)"]
-        D2["273.15 K 純成分実験 P_diss 較正シフト delta_f_k"]
+        D2["純成分実験 Q2 / P_diss 較正シフト delta_f_k"]
         D3["空骨格データ mu_e^S(P0), V_m^S および水/氷参照定数"]
         D4["NIST 臨界定数 (Tc, Pc, omega) と k_ij = 0"]
         D1 --> SPL["3 次スプライン補間関数 f_{k,c}(T) + delta_f_k"]
