@@ -3,7 +3,7 @@
 
 artifact:
   id: "M2026N"
-  title: "Non-Stoichiometric 2D/3D Phase Diagrams and Gas-Liquefaction Effects in Binary CO2 + CH3CF3 (CS-I / TS-I / CS-II) Clathrate Hydrates"
+  title: "Three-Structure Coexistence and Gas-Liquefaction Effects in Binary CO2 + CH3CF3 Clathrate Hydrates"
   version: "0.1.0"
   authors:
     - "Masakazu Matsumoto"

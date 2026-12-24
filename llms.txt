@@ -1,4 +1,4 @@
-# M2026N: Non-Stoichiometric 2D/3D Phase Diagrams of Binary CO2 + CH3CF3 Clathrate Hydrates
+# M2026N: Three-Structure Coexistence and Gas-Liquefaction Effects in Binary CO2 + CH3CF3 Clathrate Hydrates
 
 > M2026/M2026B-style grand-potential 2D/3D phase diagrams for the three-structure (CS-I / TS-I / CS-II) binary CO2 + CH3CF3 (HFC-143a) hydrate system from M2026D, including Peng-Robinson EOS + narrow-lens convex-hull binary VLE gas liquefaction effects.
 
@@ -27,4 +27,4 @@
 
 ## Preferred Citation
 
-Masakazu Matsumoto (2026), *M2026N: Non-Stoichiometric 2D/3D Phase Diagrams and Gas-Liquefaction Effects in Binary CO2 + CH3CF3 Clathrate Hydrates*, Agent-Native Research Artifact v1.0.0, https://github.com/vitroid/M2026N (Software Heritage: swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965; upstream data: swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f).
+Masakazu Matsumoto (2026), *M2026N: Three-Structure Coexistence and Gas-Liquefaction Effects in Binary CO2 + CH3CF3 Clathrate Hydrates*, Agent-Native Research Artifact v1.0.0, https://github.com/vitroid/M2026N (Software Heritage: swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965; upstream data: swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f).

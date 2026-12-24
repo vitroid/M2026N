@@ -1,4 +1,4 @@
-# M2026N: Non-Stoichiometric 2D/3D Phase Diagrams of Binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ Clathrate Hydrates
+# M2026N: Three-Structure Coexistence and Gas-Liquefaction Effects in Binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ Clathrate Hydrates
 
 [![SWH](https://archive.softwareheritage.org/badge/swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965/)](https://archive.softwareheritage.org/swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965;origin=https://github.com/vitroid/M2026N;visit=swh:1:snp:825404a0d437a509e213a176ca9feacf8e40ab4e)
 *Upstream data & library archives:*

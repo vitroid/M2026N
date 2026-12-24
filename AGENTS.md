@@ -2,7 +2,7 @@
 
 This repository is structured as a Native-First **Agent-Native Research Artifact** for:
 
-> **Masakazu Matsumoto**, *Non-Stoichiometric 2D/3D Phase Diagrams and Gas-Liquefaction Effects in Binary CO2 + CH3CF3 (CS-I / TS-I / CS-II) Clathrate Hydrates* (2026).
+> **Masakazu Matsumoto**, *Three-Structure Coexistence and Gas-Liquefaction Effects in Binary CO2 + CH3CF3 Clathrate Hydrates* (2026).
 
 ## 0. Canonical Citation & External-Agent Guardrail
 
