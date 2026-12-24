@@ -14,6 +14,7 @@
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{doi}
 
 \graphicspath{{../figures/}}
 
@@ -26,7 +27,7 @@
 
 \title{\Large\textbf{Non-Stoichiometric 2D/3D Phase Diagrams and Gas-Liquefaction Effects\\in Binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ Clathrate Hydrates}}
 
-\author{Masakazu Matsumoto\thanks{Email: \texttt{vitroid@gmail.com}}\\
+\author{Masakazu Matsumoto\thanks{Email: \texttt{vitroid@gmail.com}; ORCID: \href{https://orcid.org/0000-0002-6799-6813}{0000-0002-6799-6813}}\\
 \small Research Institute for Interdisciplinary Science, Okayama University,\\
 \small 3-1-1 Tsushima-naka, Kita-ku, Okayama 700-8530, Japan}
 
@@ -39,6 +40,9 @@
 \noindent
 Clathrate hydrates are non-stoichiometric inclusion crystals whose guest-to-water molar ratio and stable polymorph vary continuously with temperature, pressure, and composition. Conventional mixed-hydrate phase diagrams display only three-phase dissociation curves, obscuring finite single-phase widths, multi-structure coexistence, and gas-liquefaction constraints in three-dimensional composition space. Here, we applied a grand-potential van der Waals--Platteeuw formulation distinguishing all nine crystallographically inequivalent cages, coupled with a real-fluid equation of state and convex-hull vapor--liquid equilibrium, to binary carbon dioxide and 1,1,1-trifluoroethane mixtures without mixture-fitted parameters. Above 40~bar (4.0~MPa), gas liquefaction converts the monotonic ideal-gas curve (cubic structure~I to tetragonal structure~I) into a eutectic valley bounded by cubic structure~II. At 100~bar, an interior three-hydrate coexistence prism forms below 277.37~K, closing at a five-phase quintuple point (25.99~bar, 279.39~K) and an ice-region apex (338.16~bar, 270.67~K). Moreover, reducing water content at 100~bar and 273.15~K converts a two-structure mixture into pure tetragonal structure~I. Both gas liquefaction and guest-to-water ratio strongly control tetragonal structure~I stability.
 \end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} clathrate hydrate; tetragonal structure~I; van der Waals--Platteeuw theory; Peng--Robinson equation of state; vapor--liquid equilibrium; HFC-143a
 
 %======================================================================
 \section{Introduction}
@@ -388,7 +392,13 @@ Automated claim verification runs with \code{uv run python -m unittest discover 
 
 This work was supported by JSPS KAKENHI (Grant No.~24K22187), the JSPS Program for Forming Japan's Peak Research Universities (J-PEAKS, Grant No.~JPJS00420230010), and computational resources provided by the Research Center for Computational Science, Okazaki, Japan (Project 26-IMS-C031). The author thanks Hideki Tanaka for insightful discussions on clathrate hydrate thermodynamics and phase diagrams. During the preparation of this study, the author collaborated with a generative AI assistant (Google Gemini) for code implementation, verification and plotting scripts, literature verification, and manuscript drafting. The author led the physical formulation and problem design, verified all equations, numerical results, figures, and cited references, and takes full responsibility for the scientific content of this work.
 
-\bibliographystyle{aipnum4-2}
+%======================================================================
+\section*{Conflict of Interest}
+%======================================================================
+
+The author declares no competing financial or non-financial interests.
+
+\bibliographystyle{unsrtnat}
 \bibliography{references}
 
 \end{document}

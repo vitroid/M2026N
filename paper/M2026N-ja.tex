@@ -11,6 +11,7 @@
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{doi}
 
 \graphicspath{{../figures/}}
 
@@ -29,7 +30,7 @@
 \title{\Large\textbf{$\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合包接水和物の\\非化学量論 2D/3D 相図とガス液化効果}\\[6pt]
 \normalsize\textit{Non-Stoichiometric 2D/3D Phase Diagrams and Gas-Liquefaction Effects in Binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ Clathrate Hydrates}}
 
-\author{松本 正和（Masakazu Matsumoto）\thanks{Email: \texttt{vitroid@gmail.com}}\\
+\author{松本 正和（Masakazu Matsumoto）\thanks{Email: \texttt{vitroid@gmail.com}; ORCID: \href{https://orcid.org/0000-0002-6799-6813}{0000-0002-6799-6813}}\\
 \small 岡山大学 異分野基礎科学研究所（〒700-8530 岡山市北区津島中 3-1-1）}
 
 \date{{\the\year}年{\the\month}月{\the\day}日}
@@ -41,6 +42,9 @@
 \noindent
 包接水和物は、温度・圧力・組成に応じてゲスト/水比と安定結晶構造が連続的に変化する非化学量論結晶である。従来の混合水和物相図は三相分解曲線のみを示しており、単相組成幅や多構造共存、ガス液化の効果が 3 次元組成空間でどう現れるかは未解明であった。本研究では、二酸化炭素と 1,1,1-トリフルオロエタンの混合系に対し、9 種の非等価ケージを区別した van der Waals--Platteeuw グランドポテンシャル定式化と実在流体状態方程式・凸包気液平衡を組み合わせ、混合調整パラメータなしで 2 次元・3 次元相図を算出した。40~bar（4.0~MPa）以上ではガス液化により理想気体の単調な解離曲線（立方晶構造 I から正方晶構造 I）が立方晶構造 II を伴う共晶谷型へ転換する。100~bar の 277.37~K 以下には 3 結晶共存プリズムが形成され、5 相五重点（25.99~bar, 279.39~K）と氷領域頂点（338.16~bar, 270.67~K）で閉じる。さらに 100~bar・273.15~K で水量を減らすと、2 構造混合物から純単相の正方晶構造 I へ転換する。ガス液化と水/ゲスト比がいずれも正方晶構造 I の安定域を強く支配する。
 \end{abstract}
+
+\medskip
+\noindent\textbf{キーワード:} 包接水和物; 正方晶構造~I（TS-I）; van der Waals--Platteeuw 理論; Peng--Robinson 状態方程式; 気液平衡; HFC-143a
 
 %======================================================================
 \section{序論}
@@ -390,7 +394,13 @@ $P = 15, 20, 30, 40, 50, 100, 150, 200, 300, 350\,\mathrm{bar}$、$T = 250, 260,
 
 本研究は、JSPS 科研費（Grant No.~24K22187）、JSPS 地域中核・特色ある研究大学強化促進事業（J-PEAKS、Grant No.~JPJS00420230010）、および自然科学研究機構 計算科学研究センターによる計算資源の提供（課題番号 26-IMS-C031）の支援を受けて行われた。クラスレート水和物の熱力学および相図に関する有益な議論に対し、田中秀樹氏に感謝する。本研究および本論文の作成にあたり、著者はコード実装、検証および作図スクリプト作成、文献照合、ならびに草稿執筆において生成 AI アシスタント（Google Gemini）と協働した。物理的定式化と課題設定は著者が主導し、すべての数式、数値結果、図表、および引用文献を著者が確認・検証したうえで、本稿の科学的内容に対する全責任を負う。
 
-\bibliographystyle{aipnum4-2}
+%======================================================================
+\section*{利益相反の宣言}
+%======================================================================
+
+著者は、本論文の内容に関して開示すべき利益相反（COI）を有しない。
+
+\bibliographystyle{unsrtnat}
 \bibliography{references}
 
 \end{document}
