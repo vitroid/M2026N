@@ -17,6 +17,12 @@ repository-code: "https://github.com/vitroid/M2026N"
 url: "https://github.com/vitroid/M2026N"
 identifiers:
   - type: swh
+    value: "swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965"
+    description: "Software Heritage permanent archive of M2026N v1.0 release (ISO/IEC 18670 SWHID)"
+  - type: swh
+    value: "swh:1:rev:854609140c4d63691f6c805908294d3948a6059b"
+    description: "Software Heritage permanent archive of M2026N v1.0 commit"
+  - type: swh
     value: "swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f"
     description: "Upstream data source: Software Heritage archive of M2026D v1.0 release"
   - type: swh

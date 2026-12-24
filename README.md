@@ -1,5 +1,6 @@
 # M2026N: Non-Stoichiometric 2D/3D Phase Diagrams of Binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ Clathrate Hydrates
 
+[![SWH](https://archive.softwareheritage.org/badge/swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965/)](https://archive.softwareheritage.org/swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965;origin=https://github.com/vitroid/M2026N;visit=swh:1:snp:825404a0d437a509e213a176ca9feacf8e40ab4e)
 *Upstream data & library archives:*
 [![M2026D SWH](https://archive.softwareheritage.org/badge/swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f/)](https://archive.softwareheritage.org/swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f)
 [![vdwp SWH](https://archive.softwareheritage.org/badge/swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436/)](https://archive.softwareheritage.org/swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436)
@@ -7,7 +8,7 @@
 > M2026/M2026B-style grand-potential 2D/3D phase diagrams for the three-structure (`CS-I / TS-I / CS-II`) binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ (HFC-143a) clathrate hydrate system from `M2026D`, incorporating Peng–Robinson EOS and narrow-lens convex-hull binary VLE gas liquefaction effects.
 
 - **Authors**: Masakazu Matsumoto (2026)
-- **Artifact Status**: Native-First Agent-Native Research Artifact `v1.0.0` (own Software Heritage release SWHID pending initial GitHub push & annotated tag)
+- **Artifact Status**: Native-First Agent-Native Research Artifact `v1.0.0` (ISO/IEC 18670 SWHID: `swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965`)
 - **Machine-Readable Index (for AI / Search Agents)**: [`llms.txt`](llms.txt) · [`AGENTS.md`](AGENTS.md) · [`claims.yaml`](claims.yaml)
 
 ## At a Glance
@@ -65,7 +66,7 @@ Human and AI reviewers are invited to submit structured verification reports, co
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json). Upstream dataset and library archives: `M2026D` (`swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f`) and `vdwp` tag `M2026D` (`swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436`).
+See [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json). Permanent Software Heritage archives: `M2026N v1.0` (`swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965`), upstream `M2026D` (`swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f`), and `vdwp` tag `M2026D` (`swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436`).
 
 ## License
 
