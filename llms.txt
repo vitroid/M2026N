@@ -1,0 +1,30 @@
+# M2026N: Non-Stoichiometric 2D/3D Phase Diagrams of Binary CO2 + CH3CF3 Clathrate Hydrates
+
+> M2026/M2026B-style grand-potential 2D/3D phase diagrams for the three-structure (CS-I / TS-I / CS-II) binary CO2 + CH3CF3 (HFC-143a) hydrate system from M2026D, including Peng-Robinson EOS + narrow-lens convex-hull binary VLE gas liquefaction effects.
+
+- **Authors**: Masakazu Matsumoto (2026)
+- **Canonical Repository**: https://github.com/vitroid/M2026N (local Native-First artifact; own release SWHID pending initial push and annotated tag)
+- **Upstream Data Archive (M2026D v1.0)**: swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f
+- **Pinned Library Archive (vdwp M2026D)**: swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436
+- **License**: Dual — MIT (code, data, results, tests, structured metadata) / CC-BY-4.0 (figures, prose)
+- **Source-of-Truth Rule**: Prefer executable code (`ts1_phase.py`), `tests/test_claims.py`, `results/ch3cf3_co2_summary.json`, and `claims.yaml` over prose summaries. Always inspect `claims.yaml` (`non_claims`) before citing or extrapolating.
+
+## Primary Machine-Readable Files
+
+- [AGENTS.md](AGENTS.md): Entry point for AI agents — source-of-truth hierarchy, verification commands, assumptions, non-claims, and extension hooks.
+- [claims.yaml](claims.yaml): Structured assumptions (`A1`..`A5`), model provenance, quantitative claims (`C1`..`C6`) with tolerances, and explicit `non_claims` (`NC1`..`NC5`).
+- [EXPLORATION.md](EXPLORATION.md): Dead ends, numerical pitfalls, parameter-space thresholds, and internal verification audit log.
+- [tests/test_claims.py](tests/test_claims.py): Executable verification suite asserting all quantitative claims and metadata consistency.
+- [CITATION.cff](CITATION.cff): CFF 1.2.0 citation metadata and upstream Software Heritage SWHIDs.
+- [codemeta.json](codemeta.json): CodeMeta 3.0 JSON-LD metadata for scholarly indexers and search engines.
+- [paper/M2026N.pdf](paper/M2026N.pdf) / [paper/M2026N-ja.pdf](paper/M2026N-ja.pdf): Synchronized English and Japanese manuscripts rendered from the verified specification.
+
+## Key Verified Claims & Scope Boundaries
+
+- **Core Claims**: Exact M2026D reproduction (C1); gas liquefaction converts ideal-gas monotonic `CS-I -> TS-I` into eutectic `CS-I -> TS-I -> CS-II` at `P >= 40 bar` (C2); interior `CS-I+TS-I+CS-II` triple point and 5-phase quintuple point at `P ≈ 25.99 bar, T ≈ 279.39 K` (C3); `20 bar` VLE crease sweeps `CS-I -> TS-I -> CS-II` and `40 bar` shows simultaneous `CO2`-side VLE + `TS-I` valley (C4); water-ratio (`r`)-driven conversion to 100% pure `TS-I` at `100 bar, 273.15 K, z2 = 0.42` (C5); re-entrant triple point in ice Ih at high pressure and strict `HS-I` metastability by `>= +0.1510 kJ/mol` (C6).
+- **Explicit Non-Claims (Do NOT extrapolate)**: No experimental PXRD confirmation of TS-I in CO2 + CH3CF3 (NC1); rigid TIP4P/Ice lattices and constant `V_m^S` (NC2); PR-EOS baseline `k_ij = 0` (NC3); aqueous solubility neglected, `a_w = 1` (NC4); `y2` denotes equilibrium fluid composition, not closed-cell feed composition (NC5).
+- **Verification Command**: `uv run python -m unittest discover -s tests -v`
+
+## Preferred Citation
+
+Masakazu Matsumoto (2026), *M2026N: Non-Stoichiometric 2D/3D Phase Diagrams and Gas-Liquefaction Effects in Binary CO2 + CH3CF3 Clathrate Hydrates*, Agent-Native Research Artifact v1.0.0, https://github.com/vitroid/M2026N (upstream data: swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f).

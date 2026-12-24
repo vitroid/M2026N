@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: "M2026N: Non-Stoichiometric 2D/3D Phase Diagrams and Gas-Liquefaction Effects in Binary CO2 + CH3CF3 Clathrate Hydrates"
+message: "If you use this code, data, or phase-diagram analysis, please cite this repository and its upstream M2026D / vdwp artifacts."
+type: software
+version: "1.0.0"
+date-released: "2026-12-24"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - family-names: "Matsumoto"
+    given-names: "Masakazu"
+    email: "vitroid@gmail.com"
+    orcid: "https://orcid.org/0000-0002-6799-6813"
+    affiliation: "Research Institute for Interdisciplinary Science, Okayama University"
+repository-code: "https://github.com/vitroid/M2026N"
+url: "https://github.com/vitroid/M2026N"
+identifiers:
+  - type: swh
+    value: "swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f"
+    description: "Upstream data source: Software Heritage archive of M2026D v1.0 release"
+  - type: swh
+    value: "swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436"
+    description: "Pinned companion library: Software Heritage archive of vdwp tag M2026D"
+abstract: >-
+  Agent-Native Research Artifact extending the grand-potential M2026/M2026B
+  non-stoichiometric 2D/3D clathrate hydrate phase-diagram framework to the
+  three-structure (CS-I / TS-I / CS-II) binary CO2 + CH3CF3 (HFC-143a) system
+  identified in M2026D, incorporating narrow-lens Peng--Robinson EOS binary
+  vapor--liquid equilibrium (VLE) gas liquefaction effects.
+keywords:
+  - clathrate hydrate
+  - tetragonal structure I
+  - TS-I
+  - CO2
+  - CH3CF3
+  - HFC-143a
+  - Peng--Robinson equation of state
+  - vapor--liquid equilibrium
+  - agent-native-paper
+  - agent-native research artifact

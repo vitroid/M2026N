@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+
+% Layout and typography
+\usepackage[margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\graphicspath{{../figures/}}
+
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\CSI}{\mathrm{CS\text{-}I}}
+\newcommand{\CSII}{\mathrm{CS\text{-}II}}
+\newcommand{\TSI}{\mathrm{TS\text{-}I}}
+\newcommand{\HSI}{\mathrm{HS\text{-}I}}
+
+\title{\Large\textbf{Non-Stoichiometric 2D/3D Phase Diagrams and Gas-Liquefaction Effects\\in Binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ Clathrate Hydrates}}
+
+\author{Masakazu Matsumoto\thanks{Email: \texttt{vitroid@gmail.com}}\\
+\small Research Institute for Interdisciplinary Science, Okayama University,\\
+\small 3-1-1 Tsushima-naka, Kita-ku, Okayama 700-8530, Japan}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Clathrate hydrates are non-stoichiometric inclusion crystals whose guest-to-water molar ratio and stable polymorph vary continuously with temperature, pressure, and composition. Conventional mixed-hydrate phase diagrams display only three-phase dissociation curves, obscuring finite single-phase widths, multi-structure coexistence, and gas-liquefaction constraints in three-dimensional composition space. Here, we applied a grand-potential van der Waals--Platteeuw formulation distinguishing all nine crystallographically inequivalent cages, coupled with a real-fluid equation of state and convex-hull vapor--liquid equilibrium, to binary carbon dioxide and 1,1,1-trifluoroethane mixtures without mixture-fitted parameters. Above 40~bar (4.0~MPa), gas liquefaction converts the monotonic ideal-gas curve (cubic structure~I to tetragonal structure~I) into a eutectic valley bounded by cubic structure~II. At 100~bar, an interior three-hydrate coexistence prism forms below 277.37~K, closing at a five-phase quintuple point (25.99~bar, 279.39~K) and an ice-region apex (338.16~bar, 270.67~K). Moreover, reducing water content at 100~bar and 273.15~K converts a two-structure mixture into pure tetragonal structure~I. Both gas liquefaction and guest-to-water ratio strongly control tetragonal structure~I stability.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+Clathrate hydrates (gas hydrates) are crystalline inclusion compounds in which hydrogen-bonded water molecules form polyhedral cages encapsulating small guest molecules~\citep{vdwp1959,sloan2008}. Because an empty hydrate lattice is thermodynamically unstable relative to hexagonal ice ($I_h$) and liquid water ($L_w$), a sufficient fraction of cages must be occupied to stabilize the crystal. However, cage occupancies are not fixed at a single stoichiometric ratio; they vary continuously with temperature, pressure, and guest chemical potentials. Consequently, below the dissociation boundary, a single-phase hydrate persists over a finite range of guest-to-water molar ratios between its water-rich and fluid-rich limits~\citep{tanaka2018a,tanaka2018b}.
+
+Throughout this paper, we denote the stable pure-water phase by $W \in \{I_h, L_w\}$, a hydrate phase by $H$, and a guest fluid phase without distinguishing vapor and liquid by $F$. When vapor--liquid separation is stated explicitly, we denote vapor by $V$ and liquid by $L$. In mixed-gas hydrates, several crystal structures compete depending on guest composition. The most common polymorphs are cubic structure~I (CS-I, space group $Pm\bar{3}n$, 46 water molecules per unit cell) and cubic structure~II (CS-II, space group $Fd\bar{3}m$, 136 water molecules per unit cell). In contrast, tetragonal structure~I (TS-I, space group $P4_2/mnm$, 172 water molecules per unit cell) is rare, and single-crystal confirmation with neutral guests has long been restricted to bromine hydrate~\citep{udachin1997}. We also evaluate hexagonal structure~I (HS-I, 80 water molecules per unit cell) as a competing phase to verify its metastability.
+
+Conventional studies of mixed hydrates primarily report three-phase dissociation curves $T_{\mathrm{diss}}(y_2)$ as a function of the fluid-phase mole fraction $y_2$ of the second guest~\citep{sloan2008,parrish1972,holder1980}. However, those curves locate only the onset of formation when both water and fluid are in excess. Predicting the composition width of single-phase hydrates in a closed cell, or determining whether changing the guest-to-water ratio alone triggers a structural transition, requires non-stoichiometric phase diagrams in hydrate composition space. Tanaka et al.~\citep{tanaka2018a,tanaka2018b} first formulated the two-phase coexistence conditions ($W + H$ and $H + V$) and non-stoichiometric composition--temperature diagrams for single-guest hydrates using van der Waals--Platteeuw (vdWP) theory~\citep{vdwp1959}. Matsumoto~\citep{matsumoto2026} extended this formulation to binary gas mixtures with competing CS-I and CS-II structures by casting vdWP theory as a grand potential in effective guest-fugacity space, automating the switch between ice $I_h$ and liquid water $L_w$, and integrating convex-hull vapor--liquid equilibrium (VLE) from the Peng--Robinson equation of state (PR-EOS)~\citep{peng1976} to build isobaric three-dimensional (3D) phase diagrams. Matsumoto~\citep{matsumoto2026b} subsequently used the convexity of ideal-gas vdWP theory to establish slope-monotonicity theorems, classifying two-structure (CS-I/CS-II) binary diagrams into six topological families (two peritectic and four eutectic) and analyzing eutectic pinch-off (separation of a single-phase domain into water-rich and fluid-rich coexistence) and the 3D geometry of VLE creases (ridge-like $H + V + L$ boundaries).
+
+In parallel, to search for real low-reactivity molecules capable of forming TS-I, Matsumoto~\citep{matsumoto2026d} combined atomistic configurational free-energy calculations with separation of all nine crystallographically inequivalent cages to screen 46 molecules, building on an earlier spherical-guest study~\citep{matsumoto2022}. That screening showed that the 16 fourteen-hedral ($5^{12}6^2$) cages of TS-I split into two eightfold Wyckoff sites (\code{8i} and \code{8j}), with the slightly larger \code{8j} site playing a key role in stabilizing TS-I for real molecules. After calibrating each pure guest to a single experimental dissociation point without mixture fitting, $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ (HFC-143a) emerged as a leading candidate with a broad TS-I stability window~\citep{matsumoto2026d}.
+
+However, the earlier analysis~\citep{matsumoto2026d} examined only isothermal $P$--$y_2$ curves at fixed $(T, P)$ and did not construct the non-stoichiometric two-dimensional (2D) and 3D phase diagrams introduced previously~\citep{matsumoto2026,matsumoto2026b}. Three specific questions remained unresolved:
+\begin{enumerate}
+  \item When three crystal structures (CS-I, TS-I, and CS-II) compete simultaneously, what geometric shapes do single-phase regions, two-phase coexistence bands, and three-hydrate coexistence regions form in 2D isothermal slices and 3D composition space?
+  \item How does gas liquefaction of $\mathrm{CO_2}$ and $\mathrm{CH_3CF_3}$ (PR-EOS and binary VLE) alter the dissociation-curve topology, the TS-I stability range, and the 3D VLE crease compared with an ideal-gas mixture?
+  \item In a closed system at fixed temperature, pressure, and hydrate guest composition, can adjusting only the guest-to-water molar ratio $r$ convert an equilibrium mixture into pure single-phase TS-I?
+\end{enumerate}
+
+In this work, we apply a nine-cage Wyckoff-resolved vdWP grand-potential formulation together with narrow-lens convex-hull VLE calculations to $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ mixtures to address these three questions.
+
+%======================================================================
+\section{Theory and Methods}
+\label{sec:methods}
+%======================================================================
+
+\subsection{Three-Structure Grand-Potential Formulation with Nine Inequivalent Cages}
+\label{subsec:vdwp}
+
+Computing common tangent planes directly across three free-energy surfaces as a function of hydrate composition $(r_1, r_2)$ is numerically cumbersome in a ternary system with competing polymorphs. To avoid that difficulty, we adopt the grand-potential formulation~\citep{matsumoto2026}, which takes temperature $T$, total pressure $P$, and effective guest fugacities $\bm{f} = (f_1, f_2)$ as independent variables and outputs both the water chemical potential and the hydrate composition for each structure directly.
+
+We focus on the three primary polymorphs $S \in \{\CSI, \TSI, \CSII\}$ and include HS-I to check for metastability. The number of water molecules per unit cell $N_w^S$ and the cage-to-water ratios $\alpha_c^S = N_c^S / N_w^S$ for each inequivalent cage type $c$ are:
+\begin{itemize}
+  \item \textbf{CS-I} ($N_w = 46$): \code{CS1\_12} ($5^{12}$, 2 cages) and \code{CS1\_14} ($5^{12}6^2$, 6 cages).
+  \item \textbf{TS-I} ($N_w = 172$): \code{TS1\_12a} ($5^{12}$, 8 cages), \code{TS1\_12b} ($5^{12}$, 2 cages), \code{TS1\_14i} (Wyckoff \code{8i} site of $5^{12}6^2$, 8 cages), \code{TS1\_14j} (Wyckoff \code{8j} site of $5^{12}6^2$, 8 cages), and \code{TS1\_15} ($5^{12}6^3$, 4 cages).
+  \item \textbf{CS-II} ($N_w = 136$): \code{CS2\_12} ($5^{12}$, 16 cages) and \code{CS2\_16} ($5^{12}6^4$, 8 cages).
+  \item \textbf{HS-I} (competitor check, $N_w = 80$): \code{CS1\_12} (6 cages), \code{CS1\_14} (4 cages), and \code{TS1\_15} (4 cages).
+\end{itemize}
+
+We label $\mathrm{CO_2}$ as guest~1 and $\mathrm{CH_3CF_3}$ as guest~2, and write $\beta = 1/(RT)$ where $R$ is the gas constant. Each evaluation proceeds in two stages: Stage~1 computes reference quantities that depend only on $(T, P)$, and Stage~2 evaluates stability and composition at trial effective fugacities $\bm{f} = (f_1, f_2)$ defined by $f_k = \kB T \exp(\beta \mu_k)$, where $\kB$ is the Boltzmann constant and $\mu_k$ is the chemical potential of guest~$k$.
+
+\textbf{Stage 1 (quantities depending only on $T$ and $P$).} From temperature $T$, we compute the Langmuir constant $C_{c,k}(T) = (\kB T)^{-1} \exp[-\beta f_{k,c}(T)]$ for guest~$k$ in cage~$c$ using the configurational free energies $f_{k,c}(T)$ described in Sec.~\ref{subsec:cage_fe}. We then obtain the empty-hydrate chemical potential $\mu_e^S(P)$ via a linear volume correction from the reference pressure $P_0 = 5.0\,\mathrm{MPa}$ ($273\,\mathrm{K}$) using values for the rigid four-site TIP4P/Ice water model~\citep{abascal2005,matsumoto2022}:
+\begin{equation}
+  \mu_e^S(P) = \mu_e^S(P_0) + V_m^S (P - P_0).
+  \label{eq:mue}
+\end{equation}
+The empty-lattice values $\mu_e^S(P_0)$ [$\mathrm{kJ/mol}$] and constant molar volumes $V_m^S$ [$\mathrm{cm^3/mol}$] are $-59.8415$ and $22.723$ for CS-I, $-59.7754$ and $22.789$ for TS-I, $-59.9226$ and $23.040$ for CS-II, and $-59.6085$ and $22.827$ for HS-I. The reference chemical potential $\mu_w^W(T, P)$ of the stable pure-water phase $W \in \{I_h, L_w\}$ follows the Parrish--Prausnitz and Holder formulations~\citep{parrish1972,holder1980}:
+\begin{equation}
+  \mu_w^W(T, P) = \mu_e^{\CSI}(P) - \max\!\left[\Delta\mu_w^{\beta_{\CSI} - L}(T, P),\; \Delta\mu_w^{\beta_{\CSI} - \mathrm{ice}}(T, P)\right].
+  \label{eq:muw}
+\end{equation}
+Equation~\eqref{eq:muw} switches automatically between ice~$I_h$ and liquid water~$L_w$ at the pressure-dependent ice melting temperature $T_{\mathrm{ice}}(P)$.
+
+\textbf{Stage 2 (quantities evaluated at each trial point $(f_1, f_2)$).} Under single-occupancy vdWP theory~\citep{vdwp1959}, the guest-induced lowering of the water chemical potential $\Delta\mu_w^{H,S}$ and the hydrate guest-to-water molar ratios $\bm{r}^S = (r_1^S, r_2^S)$ are evaluated directly as
+\begin{equation}
+  \Delta\mu_w^{H,S}(T, \bm{f}) = -RT \sum_{c \in S} \alpha_c^S \ln\!\left[1 + C_{c,1}(T)\, f_1 + C_{c,2}(T)\, f_2\right],
+  \label{eq:dmuh}
+\end{equation}
+\begin{equation}
+  r_k^S(T, \bm{f}) = \sum_{c \in S} \alpha_c^S \frac{C_{c,k}(T)\, f_k}{1 + C_{c,1}(T)\, f_1 + C_{c,2}(T)\, f_2}, \qquad
+  r^S = r_1^S + r_2^S, \qquad
+  z_2^S = \frac{r_2^S}{r_1^S + r_2^S}.
+  \label{eq:comp}
+\end{equation}
+Here, $r^S$ is the total guest-to-water molar ratio and $z_2^S$ is the $\mathrm{CH_3CF_3}$ mole fraction among encaged guests. Defining the relative water chemical potential $\Phi^S(T, P, \bm{f}) = \mu_e^S(P) + \Delta\mu_w^{H,S}(T, \bm{f}) - \mu_w^W(T, P)$ gives $\Phi^W \equiv 0$. Within the accessible domain $\mathcal{D}_F(T, P)$ bounded by the origin and the equilibrium fluid curve $\mathcal{C}_F(T, P)$ (Sec.~\ref{subsec:eos}), the globally stable phase is selected uniquely by evaluating $\min(0, \Phi^{\CSI}, \Phi^{\TSI}, \Phi^{\CSII})$~\citep{matsumoto2026}.
+
+By the Gibbs phase rule for a ternary system ($C = 3$), the degrees of freedom are $F_P = 4 - \Pi$ at fixed pressure and $F_{T,P} = 3 - \Pi$ at fixed temperature and pressure. Thus, a single-phase hydrate ($\Pi = 1$) occupies a 3D volume in $(r_1, r_2, T)$ space. Two-structure coexistence ($\Phi^\alpha = \Phi^\beta \le 0$, $\Pi = 2$) forms a one-dimensional curve in $(f_1, f_2)$ space and a two-dimensional tie-line band in $(r_1, r_2)$ space. Three-structure coexistence ($\Phi^{\CSI} = \Phi^{\TSI} = \Phi^{\CSII} \le 0$, $\Pi = 3$) appears as an isolated point in $(f_1, f_2)$ space and as a tie-triangle in $(r_1, r_2)$ space, tracing a prism along temperature. The temperature where this triple point crosses the water boundary ($\Phi^* = 0$) or the fluid boundary ($s^* = s_F(\theta^*)$) defines a four-phase invariant point ($T_{\mathrm{4ph}}$, $\Pi = 4$). The intersection of those two four-phase curves in $(P, T)$ space yields a five-phase quintuple point ($W + \CSI + \TSI + \CSII + F$, $\Pi = 5$).
+
+\subsection{Cage Configurational Free Energies and Calibration}
+\label{subsec:cage_fe}
+
+Configurational free energies $f_{k,c}(T)$ for $\mathrm{CO_2}$ and $\mathrm{CH_3CF_3}$ in all nine cage types were taken from atomistic calculations~\citep{matsumoto2026d} using rigid TIP4P/Ice host lattices (four independent proton configurations per cage) and all-atom OPLS-AA guest force fields over 255--285~K. For arbitrary temperatures, we applied cubic-spline interpolation across the eight tabulated points (255.00, 260.00, 265.00, 270.00, 273.15, 276.00, 280.00, and 285.00~K). Across 255--285~K, the maximum deviation from linear interpolation does not exceed $0.0058\,\mathrm{kJ/mol}$ for $\mathrm{CO_2}$ or $0.0103\,\mathrm{kJ/mol}$ for $\mathrm{CH_3CF_3}$.
+
+To remove systematic pure-component offsets, we added a cage-independent uniform shift $\delta f_k$ to every cage of guest~$k$. Throughout this article, we report pressures in either $\mathrm{bar}$ or the SI unit $\mathrm{MPa}$ ($1\,\mathrm{MPa} = 10\,\mathrm{bar}$). Each shift was calibrated to a single literature dissociation pressure at $273.15\,\mathrm{K}$: $\delta f_{\mathrm{CO_2}} = -3.892\,\mathrm{kJ/mol}$ reproduces $12.56\,\mathrm{bar}$ ($1.256\,\mathrm{MPa}$, CS-I)~\citep{sloan2008}, and $\delta f_{\mathrm{CH_3CF_3}} = -8.908\,\mathrm{kJ/mol}$ reproduces $0.841\,\mathrm{bar}$ ($0.0841\,\mathrm{MPa}$, CS-II) derived from the upper quadruple-point data of Hashimoto et al.~\citep{hashimoto2010}. We introduced no mixture-fitted parameters and neglected aqueous guest solubility ($a_w = 1$).
+
+\subsection{Real-Fluid Equation of State and Narrow-Lens Convex-Hull VLE}
+\label{subsec:eos}
+
+Fluid fugacities $(f_1, f_2)$ were computed with PR-EOS~\citep{peng1976} using critical constants from the National Institute of Standards and Technology (NIST): $T_c = 304.13\,\mathrm{K}$, $P_c = 7.377\,\mathrm{MPa}$, and $\omega = 0.2239$ for $\mathrm{CO_2}$; $T_c = 345.86\,\mathrm{K}$, $P_c = 3.761\,\mathrm{MPa}$, and $\omega = 0.2615$ for $\mathrm{CH_3CF_3}$. The baseline binary interaction parameter was set to $k_{ij} = 0$.
+
+To capture binary VLE rigorously, we evaluated the dimensionless molar Gibbs energy $g_m(y_2) = (1 - y_2)\ln f_1 + y_2 \ln f_2$ over $y_2 \in [0, 1]$ and constructed its lower convex hull (Maxwell common tangent) to remove unstable and metastable branches. Because the coexistence span $\Delta y_2 = y_{2,L} - y_{2,V}$ narrows near high pressures and pure-component saturation curves, we detected every non-convex interval with width at least $10^{-4}$ and excess Gibbs energy above the chord greater than $10^{-7}$, then locally refined both endpoints to locate the VLE pinch $(f_1^{\mathrm{VLE}}, f_2^{\mathrm{VLE}})$. To isolate liquefaction effects, we also performed matched ideal-gas calculations ($f_1 = (1 - y_2)P$, $f_2 = y_2 P$, without VLE).
+
+\subsection{Workflow for Phase-Diagram Construction}
+\label{subsec:workflow}
+
+Scheme~1 summarizes the dependency flow connecting inputs, $(T, P)$ reference quantities, PR-EOS + VLE fluid boundaries, and phase-diagram outputs from Secs.~\ref{subsec:vdwp}--\ref{subsec:eos}.
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!65, rounded corners=3pt, fill=white, align=center, inner sep=4.5pt, line width=0.6pt},
+  input/.style={box, fill=blue!6, draw=blue!50!black},
+  stage/.style={box, fill=gray!8, draw=black!65},
+  outbox/.style={box, fill=orange!10, draw=orange!60!black},
+  arr/.style={-{Stealth[length=4.5pt,width=3.5pt]}, line width=0.65pt, draw=black!75}
+]
+  \node[input, text width=4.4cm] (d1) {9-cage $f_{k,c}(T)$\\+ 273.15~K anchors};
+  \node[input, text width=4.4cm, right=0.55cm of d1] (d2) {Empty lattice $\mu_e^S(P_0), V_m^S$\\and water/ice constants};
+  \node[input, text width=4.4cm, right=0.55cm of d2] (d3) {NIST critical constants\\$(T_c, P_c, \omega),\; k_{ij}=0$};
+
+  \node[input, text width=3.2cm, below=0.45cm of d2] (tp) {Input state $(T, P)$};
+
+  \node[stage, text width=4.4cm, below=1.45cm of d1] (s1) {Langmuir constants $C_{c,k}(T)$\\(depends on $T$ only)};
+  \node[stage, text width=4.4cm, below=1.45cm of d2] (s2) {Eq.~\eqref{eq:mue}: $\mu_e^S(P)$\\Eq.~\eqref{eq:muw}: $\mu_w^W(T,P)$};
+  \node[stage, text width=4.4cm, below=1.45cm of d3] (s3) {PR-EOS + lower convex hull\\$\mathcal{C}_F(T,P),\; s_F(\theta),$ VLE pinch};
+
+  \node[stage, text width=6.2cm, below=0.75cm of s2, xshift=-2.3cm] (fval) {Eq.~\eqref{eq:dmuh}: compare $\Phi^S(T,P,f_1,f_2)$\\Locate boundaries and triple point};
+  \node[outbox, text width=5.6cm, right=0.7cm of fval] (map) {Eq.~\eqref{eq:comp}: map to $(r_1^S, r_2^S), r^S, z_2^S$\\Polygons, bands, tie-triangle (Table~\ref{tab:calc_modes})};
+
+  \draw[arr] (d1.south) -- (s1.north);
+  \draw[arr] ([xshift=-1.95cm]d2.south) -- ([xshift=-1.95cm]s2.north);
+  \draw[arr] (d3.south) -- (s3.north);
+  \draw[arr] (tp.west) -| ([xshift=0.9cm]s1.north);
+  \draw[arr] (tp.south) -- (s2.north);
+  \draw[arr] (tp.east) -| ([xshift=-0.9cm]s3.north);
+  \draw[arr] (s1.south) -- ++(0,-0.32) -| ([xshift=-1.6cm]fval.north);
+  \draw[arr] (s2.south) -- ++(0,-0.32) -| (fval.north);
+  \draw[arr] (s3.south) -- ++(0,-0.32) -| ([xshift=1.8cm]fval.north);
+  \draw[arr] (fval) -- (map);
+\end{tikzpicture}\\[4pt]
+{\small\textbf{Scheme 1.} Computational flow linking fixed inputs, $(T, P)$ reference quantities, PR-EOS + VLE fluid boundaries, and evaluation/mapping via Eqs.~\eqref{eq:dmuh} and~\eqref{eq:comp}.}
+\end{center}
+\vspace{4pt}
+
+For isothermal slices, we discretized polar angles $\theta = \arctan(f_2/f_1)$ and refined neighborhoods near the water ($W + H$) and fluid ($H + F$) transitions, pinch-off angles, the interior three-hydrate triple point, and the VLE pinch. We solved for the triple point in $(\ln f_1, \ln f_2)$ space from multiple starting points to residuals below $10^{-9}\,\mathrm{kJ/mol}$. Each pairwise coexistence curve was traced by chord-orthogonal continuation from its endpoint vertices (water boundary, fluid boundary, and interior triple point), retaining only segments stable against the third polymorph. Mapping through Eq.~\eqref{eq:comp} transforms the zero-dimensional triple point in $(f_1, f_2)$ space into a 2D tie-triangle in $(r_1, r_2)$ space, one-dimensional coexistence curves into 2D tie-line bands, and single-phase regions into 2D polygons. Table~\ref{tab:calc_modes} lists the inputs, equilibrium conditions, and outputs for all four calculation modes.
+
+\begin{table}[ht]
+  \centering
+  \caption{Inputs, equilibrium conditions solved, and outputs for the four phase-diagram calculation modes.}
+  \label{tab:calc_modes}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+    \toprule
+    Calculation mode & Outer scan variables & Condition solved at each point & Output \\
+    \midrule
+    Isothermal 2D slices and 3D stacks & Fixed $P$, discrete $T$ grid & Minimum $\Phi^S$ over $\mathcal{D}_F(T, P)$, pairwise curves $\Phi^\alpha = \Phi^\beta$, and triple point & Single-phase polygons, 2-phase bands, tie-triangle, and 3D volumes \\
+    \addlinespace[3pt]
+    Dissociation curve $T_{\mathrm{diss}}(y_2)$ & Fixed $P$, $y_2 \in [0, 1]$ & Solve $\Phi^S(T, P, \bm{f}(T, y_2)) = 0$ for $T$ per structure & Stable $T_{\mathrm{diss}}$, four-phase points $Q_1, Q_2$, and VLE plateau \\
+    \addlinespace[3pt]
+    Triple-point locus and quintuple point & Scan $P$ over $10$--$338\,\mathrm{bar}$ & At triple point, solve $\Phi^* = 0$ (water) and $s^* = s_F$ (fluid) for $T$ & Four-phase curves $T_{w,\mathrm{hi}}, T_{w,\mathrm{lo}}, T_F$ and quintuple point \\
+    \addlinespace[3pt]
+    Water-ratio conversion at fixed $z_2$ & Fixed $(T, P, z_2)$, scan $r$ & Barycentric coordinates (lever rule) at $(r_1, r_2) = (r(1 - z_2), rz_2)$ & Water-mole fractions of $L_w$, CS-I, TS-I, and CS-II \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%======================================================================
+\section{Results}
+\label{sec:results}
+%======================================================================
+
+\subsection{Gas-Liquefaction Effects on Dissociation Curves and the \texorpdfstring{$P$--$T$}{P-T} Topology Map}
+\label{subsec:fig1}
+
+Figure~\ref{fig:fig1} compares three-phase dissociation curves $T_{\mathrm{diss}}(y_2)$ of binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ mixtures between PR-EOS + VLE (solid lines) and the ideal-gas approximation (dotted black lines) at $P = 20, 35, 40, 50, 100, 200$, and $350\,\mathrm{bar}$ [Figs.~\ref{fig:fig1}(a)--(g)], together with the $P$--$T$ topology map [Fig.~\ref{fig:fig1}(h)]. Table~\ref{tab:pressure_scan} summarizes the key values across pressure, including $P = 300\,\mathrm{bar}$.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_pressure_and_liquefaction.pdf}
+  \caption{Comparison of gas-liquefaction (PR-EOS + VLE) and ideal-gas dissociation ridges for $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ mixtures ($P = 20, 35, 40, 50, 100, 200$, and $350\,\mathrm{bar}$), alongside the $P$--$T$ topology map. Panels~(a)--(g) plot three-phase dissociation temperature $T_{\mathrm{diss}}$ [K] against fluid-phase $\mathrm{CH_3CF_3}$ mole fraction $y_2$: blue, red, and orange solid curves indicate stable CS-I, TS-I, and CS-II; matching dashed curves denote metastable extensions; dotted black curves show ideal-gas predictions; black circles mark four-phase invariant points ($W + H_\alpha + H_\beta + F$); thick purple segments with diamonds mark four-phase VLE plateaus ($W + H + V + L$). Panel~(h) shows the logarithmic pressure ($10$--$450\,\mathrm{bar}$) versus temperature topology map: dashed blue and orange lines denote $P_{\mathrm{sat}}(\mathrm{CO_2})$ and $P_{\mathrm{sat}}(\mathrm{CH_3CF_3})$; the teal dash-dot line is $T_{\mathrm{ice}}(P)$; the dark-gray solid curve is the maximum dissociation temperature; the dark-red dashed curve is the upper TS-I stability limit; the solid red curve is the stable $W + \CSI + \TSI + \CSII$ boundary closing on $T_{\mathrm{ice}}$ at its apex ($270.7\,\mathrm{K}, 338\,\mathrm{bar}$); the solid green curve is the stable $\CSI + \TSI + \CSII + F$ boundary; the yellow star marks the five-phase quintuple point ($279.39\,\mathrm{K}, 26.0\,\mathrm{bar}$). Both solid red and solid green curves terminate at the quintuple point. Background shading identifies the isothermal composition-diagram topology at each $(T, P)$: yellow contains the three-hydrate tie-triangle, pale pink has TS-I bridging water and fluid boundaries without a tie-triangle, white lacks TS-I (CS-I/CS-II only), and gray lies above the maximum dissociation temperature ($W + F$ only).}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{Summary of three-phase dissociation curves $T_{\mathrm{diss}}(y_2)$ for $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ across pressures.}
+  \label{tab:pressure_scan}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}rrlllll@{}}
+    \toprule
+    $P$ [bar] & $T_{\mathrm{ice}}$ [K] & Ideal-gas sequence (max $T$ [K]) & PR-EOS+VLE sequence & $T_{\mathrm{diss}}(0) / T_{\mathrm{diss}}(1)$ [K] & Four-phase points $Q_1, Q_2$ ($y_2, T$ [K]) & Four-phase VLE plateau (phase, $T$ [K], $y_2$ range) \\
+    \midrule
+    20  & 273.00 & CS-I $\to$ CS-II (288.17)          & CS-I $\to$ CS-II             & 276.89 / 283.37 & CS-I$\to$CS-II: (0.106, 277.45) & CS-II, 282.10, [0.323, 0.607] \\
+    35  & 272.90 & CS-I $\to$ TS-I $\to$ CS-II (290.95) & CS-I $\to$ TS-I $\to$ CS-II & 280.99 / 283.39 & CS-I$\to$TS-I: (0.329, 280.08); TS-I$\to$CS-II: (0.349, 280.12) & CS-I, 281.14, [0.076, 0.180] \\
+    40  & 272.86 & CS-I $\to$ TS-I (291.92)           & CS-I $\to$ TS-I $\to$ CS-II  & 281.84 / 283.40 & CS-I$\to$TS-I: (0.328, 280.14); TS-I$\to$CS-II: (0.353, 280.20) & CS-I, 281.88, [0.034, 0.079] \\
+    50  & 272.79 & CS-I $\to$ TS-I (293.53)           & CS-I $\to$ TS-I $\to$ CS-II  & 282.49 / 283.41 & CS-I$\to$TS-I: (0.327, 280.27); TS-I$\to$CS-II: (0.362, 280.35) & None \\
+    100 & 272.42 & CS-I $\to$ TS-I (298.36)           & CS-I $\to$ TS-I $\to$ CS-II  & 282.89 / 283.43 & CS-I$\to$TS-I: (0.320, 280.86); TS-I$\to$CS-II: (0.408, 281.06) & None \\
+    200 & 271.69 & CS-I $\to$ TS-I (302.66)           & CS-I $\to$ TS-I $\to$ CS-II  & 283.51 / 283.40 & CS-I$\to$TS-I: (0.303, 281.90); TS-I$\to$CS-II: (0.545, 282.42) & None \\
+    300 & 270.95 & CS-I $\to$ TS-I (304.87)           & CS-I $\to$ TS-I $\to$ CS-II  & 283.99 / 283.29 & CS-I$\to$TS-I: (0.284, 282.82); TS-I$\to$CS-II: (0.914, 283.38) & None \\
+    350 & 270.58 & CS-I $\to$ TS-I (305.63)           & CS-I $\to$ TS-I              & 284.21 / 283.88 & CS-I$\to$TS-I: (0.274, 283.25) & None \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Under the ideal-gas approximation, the ridge sequence is CS-I $\to$ CS-II at $20\,\mathrm{bar}$ and CS-I $\to$ TS-I $\to$ CS-II at $35\,\mathrm{bar}$, but for $P \ge 40\,\mathrm{bar}$ TS-I beats CS-II across the entire high-$y_2$ side, leaving a monotonic CS-I $\to$ TS-I curve whose maximum temperature reaches $305.63\,\mathrm{K}$ at $350\,\mathrm{bar}$.
+
+With PR-EOS + VLE, the pure-$\mathrm{CH_3CF_3}$ dissociation temperature $T_{\mathrm{diss}}(1)$ plateaus at $283.29$--$283.43\,\mathrm{K}$ over $20$--$300\,\mathrm{bar}$, preserving CS-II as the stable phase at $y_2 = 1$. At $20\,\mathrm{bar}$, the system exhibits a single CS-I $\to$ CS-II transition and a broad four-phase VLE plateau on CS-II ($T = 282.10\,\mathrm{K}$, $y_2 \in [0.323, 0.607]$). At $35$--$40\,\mathrm{bar}$, a four-phase VLE plateau persists on the $\mathrm{CO_2}$-rich CS-I branch while TS-I opens a eutectic valley between CS-I and CS-II. From $50$ to $300\,\mathrm{bar}$, no VLE plateau intersects the dissociation ridge, and the TS-I composition span expands from $\Delta y_2 = 0.035$ ($50\,\mathrm{bar}$) to $\Delta y_2 = 0.630$ ($300\,\mathrm{bar}$). The pure-$\mathrm{CH_3CF_3}$ CS-II $\to$ TS-I transition pressure increases from $212.21\,\mathrm{bar}$ at $273.15\,\mathrm{K}$ (consistent with Ref.~\citep{matsumoto2026d}) to $309.26\,\mathrm{bar}$ along the warmer dissociation ridge (near $283.3\,\mathrm{K}$). Consequently, a narrow CS-II window persists at $300\,\mathrm{bar}$ ($y_2 \in [0.914, 1.000]$), whereas at $350\,\mathrm{bar}$ TS-I dominates the entire high-$y_2$ region and restores the CS-I $\to$ TS-I sequence.
+
+In the $P$--$T$ topology map [Fig.~\ref{fig:fig1}(h)], the stable water-rich four-phase curve $W + \CSI + \TSI + \CSII$ (solid red) bends toward lower temperature with increasing pressure, moving from the five-phase quintuple point ($25.99\,\mathrm{bar}, 279.39\,\mathrm{K}$) through $271.76\,\mathrm{K}$ at $300\,\mathrm{bar}$ and closing on $T_{\mathrm{ice}}(P)$ at an apex of $338.16\,\mathrm{bar}$ and $270.67\,\mathrm{K}$ where it meets the lower ice-region branch $T_{w,\mathrm{lo}}$ (reaching $240\,\mathrm{K}$ at $64.2\,\mathrm{bar}$). The stable fluid-rich four-phase curve $\CSI + \TSI + \CSII + F$ (solid green) rises from $261.66\,\mathrm{K}$ at $10\,\mathrm{bar}$ to terminate at the same quintuple point. Therefore, the three-hydrate tie-triangle exists exclusively inside the red arch and above-left of the green line (yellow region); outside and above the arch (pale pink region), TS-I bridges the water and fluid boundaries directly (Table~\ref{tab:invariants}).
+
+\subsection{Two-Dimensional Isothermal Slices and Tie-Triangle at \texorpdfstring{$100\,\mathrm{bar}$}{100 bar}}
+\label{subsec:fig2}
+
+Figure~\ref{fig:fig2} presents the 2D phase-diagram overview for $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ at $P = 100\,\mathrm{bar}$ ($10.0\,\mathrm{MPa}$). Key invariant coordinates are compiled in Table~\ref{tab:invariants}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_atlas_100bar_2d.pdf}
+  \caption{Two-dimensional phase overview of binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ hydrates at $P = 100\,\mathrm{bar}$ (PR-EOS + nine-cage Wyckoff model). (a) Three-phase dissociation curve $T_{\mathrm{diss}}(y_2)$: blue, red, and orange curves indicate stable CS-I, TS-I, and CS-II (dashed for metastable branches); black dots mark $Q_1$ and $Q_2$; brown dashed and teal dash-dot lines indicate $T_{\mathrm{4ph}} = 277.37\,\mathrm{K}$ and $T_{\mathrm{ice}} = 272.42\,\mathrm{K}$. (b) Stability domains in effective fugacity space $(f_1, f_2)$ [MPa] at $T = 273.15\,\mathrm{K}$, with fluid curve $\mathcal{C}_F$ (solid black), liquid-water boundary $L_w + H$ (dashed green), pairwise boundaries (dashed black), and the interior three-hydrate triple point (yellow star). (c) Composition slice $(r_1, r_2)$ at $T = 273.15\,\mathrm{K}$, showing two-phase bands with tie-lines (gray), the CS-I + TS-I + CS-II tie-triangle (yellow), stoichiometric lines (CS-I: $8/46$, CS-II: $24/136$, CS-II large-cage limit: $8/136$), and two dashed zoom boxes for (d1) ($r_1 \in [0.066, 0.080], r_2 \in [0.047, 0.060]$) and (d2) ($r_1 \in [0.106, 0.122], r_2 \in [0.013, 0.028]$). (d1) Zoom on TS-I and (d2) zoom on the CS-I tip, each overlaying $T = 279.50\,\mathrm{K}$ (pale, dashed: TS-I bridges water and fluid boundaries, connected via the CS-I + TS-I band) and $T = 280.95\,\mathrm{K}$ (bold, solid: CS-I and TS-I are separated by an $L_w + F$ gap between $Q_1$ and $Q_2$).}
+  \label{fig:fig2}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{Key invariant points and boundary states for binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ hydrates.}
+  \label{tab:invariants}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    State or invariant point & $P$ [bar] & $T$ [K] & Coordinates, compositions, or metric \\
+    \midrule
+    Five-phase quintuple ($W+\CSI+\TSI+\CSII+F$) & 25.99 & 279.39 & Intersection of water- and fluid-rich 4-phase curves \\
+    Interior three-hydrate triple point & 100 & 273.15 & $f_1 = 1.408\,\mathrm{MPa},\; f_2 = 0.143\,\mathrm{MPa},\; \Phi = -0.0802\,\mathrm{kJ/mol}$ \\
+    \quad Triangle vertices CS-I / TS-I / CS-II & 100 & 273.15 & $(z_2, r) = (0.176, 0.133)$ / $(0.383, 0.125)$ / $(0.724, 0.080)$ \\
+    \quad $(r_1, r_2)$ vertices CS-I / TS-I / CS-II & 100 & 273.15 & $(0.110, 0.023)$ / $(0.077, 0.048)$ / $(0.022, 0.058)$ \\
+    Water-rich 4-phase $T_{w,\mathrm{hi}} / T_{w,\mathrm{lo}}$ & 100 & 277.37 / 243.94 & Upper root in liquid water; lower root in ice~$I_h$ \\
+    Water-rich 4-phase $T_{w,\mathrm{hi}} / T_{w,\mathrm{lo}}$ & 200 & 274.59 / 255.06 & Upper root in liquid water; lower root in ice~$I_h$ \\
+    Closed-arch apex (on $T_{\mathrm{ice}}$) & 338.16 & 270.67 & Upper and lower branches merge and close \\
+    Pure $\mathrm{CH_3CF_3}$ CS-II $\to$ TS-I ($273.15\,\mathrm{K}$) & 212.21 & 273.15 & Isothermal transition (consistent with Ref.~\citep{matsumoto2026d}) \\
+    Pure $\mathrm{CH_3CF_3}$ CS-II $\to$ TS-I (ridge) & 309.26 & $\approx 283.3$ & Shifted to higher pressure along the warmer ridge \\
+    20 bar VLE crease CS-I+TS-I+V+L & 20 & 265.52 & $y_{2,V} = 0.113,\; y_{2,L} = 0.316,\; (f_1, f_2) = (1.510, 0.148)\,\mathrm{MPa}$ \\
+    20 bar VLE crease TS-I+CS-II+V+L & 20 & 271.36 & $y_{2,V} = 0.179,\; y_{2,L} = 0.433,\; (f_1, f_2) = (1.417, 0.238)\,\mathrm{MPa}$ \\
+    Pure $\mathrm{CH_3CF_3}$ CS-II $\leftrightarrow$ TS-I & 100 & 261.49 & Ice~$I_h$ region (TS-I stable at lower $T$) \\
+    Minimum HS-I metastability margin & 300 & 283.00 & $\Phi^{\HSI} - \min_3 \Phi = +0.151\,\mathrm{kJ/mol}$ ($y_2 = 1.0$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Figure~\ref{fig:fig2}(a) shows the eutectic valley at $100\,\mathrm{bar}$, where TS-I spans $Q_1$ ($y_2 = 0.320, T = 280.86\,\mathrm{K}$) to $Q_2$ ($y_2 = 0.408, T = 281.06\,\mathrm{K}$). Because $T = 273.15\,\mathrm{K}$ lies below $T_{\mathrm{4ph}} = 277.37\,\mathrm{K}$, all three structures meet at an interior triple point ($f_1 = 1.408\,\mathrm{MPa}, f_2 = 0.143\,\mathrm{MPa}$) in effective fugacity space [Fig.~\ref{fig:fig2}(b)]. The TS-I region forms a wedge expanding toward the fluid curve $\mathcal{C}_F$ without touching the liquid-water boundary $L_w + H$, so only the CS-I + CS-II transition occurs along the water-rich boundary at $273.15\,\mathrm{K}$.
+
+Mapped into $(r_1, r_2)$ composition space [Fig.~\ref{fig:fig2}(c)], the three single-phase domains are joined by three two-phase bands (CS-I + CS-II, CS-I + TS-I, and TS-I + CS-II) around the central yellow tie-triangle. Figures~\ref{fig:fig2}(d1) and~\ref{fig:fig2}(d2) magnify the TS-I region and CS-I tip at two higher temperatures. At $T = 279.50\,\mathrm{K} > T_{\mathrm{4ph}}$ (pale dashed), TS-I touches the water-rich boundary, eliminating the CS-I + CS-II band and splitting it into CS-I + TS-I and TS-I + CS-II bands. At $T = 280.95\,\mathrm{K}$ (bold solid), lying between $Q_1$ and $Q_2$, the CS-I + TS-I band vanishes, leaving TS-I as an isolated island and retracting the CS-I tip across an $L_w + F$ gap (eutectic pinch-off).
+
+\subsection{Three-Dimensional Stability Volumes at \texorpdfstring{$100\,\mathrm{bar}$}{100 bar} and Low-\texorpdfstring{$T$}{T} Pure \texorpdfstring{$\mathrm{CH_3CF_3}$}{CH3CF3}}
+\label{subsec:fig3}
+
+Figure~\ref{fig:fig3} displays the 3D stability and coexistence volumes at $P = 100\,\mathrm{bar}$ over $T = 255$--$283.4\,\mathrm{K}$ in both $(z_2, r, T)$ and $(r_1, r_2, T)$ coordinates.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_atlas_100bar_3d.pdf}
+  \caption{Three-dimensional stability and coexistence volumes of binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ hydrates at $P = 100\,\mathrm{bar}$ ($T = 255$--$283.4\,\mathrm{K}$). (a) $(z_2, r, T)$ view. (b) $(r_1, r_2, T)$ view. Blue, red, and orange slices show single-phase CS-I, TS-I, and CS-II; gray ribbons show two-phase bands; yellow marks the CS-I + TS-I + CS-II prism ($T < 277.37\,\mathrm{K}$); the thick teal contour marks $T_{\mathrm{ice}} = 272.42\,\mathrm{K}$; top bold curves and dots indicate the dissociation ridge and four-phase tie-lines ($Q_1, Q_2$).}
+  \label{fig:fig3}
+\end{figure}
+
+From $255$ to $277.37\,\mathrm{K}$, the yellow three-hydrate prism threads through the interior between the three single-phase volumes. Crossing $T_{\mathrm{ice}} = 272.42\,\mathrm{K}$ (teal contour) switches the pure-water reference from ice~$I_h$ to liquid water~$L_w$, introducing a slope kink along the vertical walls. In Fig.~\ref{fig:fig3}(b) at $T \le 261.49\,\mathrm{K}$, the red TS-I domain extends to the pure-$\mathrm{CH_3CF_3}$ axis ($r_1 = 0$) near $r_2 \approx 0.116$ (close to the combined $5^{12}6^2$ and $5^{12}6^3$ cage ratio $20/172 = 0.1163$). For pure $\mathrm{CH_3CF_3}$ at $100\,\mathrm{bar}$, $\Phi^{\TSI} - \Phi^{\CSII}$ equals $-0.0298\,\mathrm{kJ/mol}$ at $255.0\,\mathrm{K}$, $-0.0069\,\mathrm{kJ/mol}$ at $260.0\,\mathrm{K}$, and $+0.0024\,\mathrm{kJ/mol}$ at $262.0\,\mathrm{K}$, confirming a transition to TS-I below $261.49\,\mathrm{K}$.
+
+\subsection{Submerged TS-I, VLE Crease Traversal, and Simultaneous VLE + TS-I Regimes}
+\label{subsec:fig4}
+
+Figure~\ref{fig:fig4} illustrates gas-liquefaction effects at $P = 20\,\mathrm{bar}$ and $P = 40\,\mathrm{bar}$.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_vle_regimes_20bar_40bar.pdf}
+  \caption{Phase behavior in the strong-VLE regimes at $P = 20\,\mathrm{bar}$ and $P = 40\,\mathrm{bar}$. (a) Dissociation curve $T_{\mathrm{diss}}(y_2)$ at $20\,\mathrm{bar}$ (colors and symbols match Fig.~\ref{fig:fig1}). (b) Effective-fugacity slice $(f_1, f_2)$ at $20\,\mathrm{bar}$ and $270.0\,\mathrm{K}$ (ice~$I_h$ region); the purple diamond marks the VLE pinch ($y_{2,V} = 0.163, y_{2,L} = 0.408$). (c) Corresponding $(r_1, r_2)$ slice; the purple diamond marks the VLE crease point on TS-I at $(r_1, r_2) = (0.070, 0.056)$. (d) Dissociation curve at $40\,\mathrm{bar}$, where the $\mathrm{CO_2}$-side VLE plateau (CS-I, $281.88\,\mathrm{K}$) coexists with the TS-I valley ($280.14$--$280.20\,\mathrm{K}$). (e) Effective-fugacity slice at $40\,\mathrm{bar}$ and $280.16\,\mathrm{K}$, showing the CS-I VLE pinch together with a small isolated TS-I region. (f) Three-dimensional $(z_2, r, T)$ view at $20\,\mathrm{bar}$ ($T = 255$--$282.1\,\mathrm{K}$); the thick purple curve tracks the VLE crease ($H + V + L$) terminating at the four-phase summit ($L_w + \CSII + V + L$, $282.10\,\mathrm{K}$).}
+  \label{fig:fig4}
+\end{figure}
+
+At $P = 20\,\mathrm{bar}$ [Fig.~\ref{fig:fig4}(a)], the metastable TS-I branch lies entirely below CS-I and CS-II, so the dissociation ridge displays only CS-I $\to$ CS-II. However, at $T = 270.0\,\mathrm{K}$ [Figs.~\ref{fig:fig4}(b) and~\ref{fig:fig4}(c)], the fluid curve $\mathcal{C}_F$ folds sharply inward at the VLE pinch, placing its tip inside the TS-I domain. In composition space [Fig.~\ref{fig:fig4}(c)], both TS-I and the yellow tie-triangle appear, and the VLE crease lies on the TS-I boundary at $(r_1, r_2) = (0.070, 0.056)$ ($z_2 = 0.448, r = 0.126$). As temperature rises from $255$ to $282.10\,\mathrm{K}$ in the 3D view [Fig.~\ref{fig:fig4}(f)], the $H + V + L$ crease passes from CS-I into TS-I at $265.52\,\mathrm{K}$ ($y_{2,V} = 0.113, y_{2,L} = 0.316$), from TS-I into CS-II at $271.36\,\mathrm{K}$ ($y_{2,V} = 0.179, y_{2,L} = 0.433$), and ends at the four-phase summit at $282.10\,\mathrm{K}$. Thus, a single VLE crease traverses all three crystal structures sequentially.
+
+At $P = 40\,\mathrm{bar}$ [Fig.~\ref{fig:fig4}(d)], the $\mathrm{CO_2}$-rich CS-I branch carries a four-phase VLE plateau ($281.88\,\mathrm{K}$, $y_2 \in [0.034, 0.079]$) while TS-I occupies the intermediate eutectic valley ($y_2 \in [0.328, 0.353]$). The isothermal slice at $280.16\,\mathrm{K}$ [Fig.~\ref{fig:fig4}(e)] captures the CS-I VLE pinch, the detached TS-I pocket, and CS-II simultaneously.
+
+\subsection{Water-Ratio-Driven Conversion into Single-Phase TS-I}
+\label{subsec:fig5}
+
+Figure~\ref{fig:fig5} shows the $(z_2, T)$ stability maps at the fluid-rich and water-rich limits at $100\,\mathrm{bar}$, together with the equilibrium phase fractions along a constant-$z_2$ path as the guest-to-water ratio $r$ increases.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_water_ratio_ts1_transition.pdf}
+  \caption{Guest-to-water-ratio ($r$)-driven conversion into single-phase TS-I at $P = 100\,\mathrm{bar}$. (a1) Fluid-rich limit (high $r, H + F$) and (a2) water-rich limit (low $r, W + H$) in the $(z_2, T)$ plane: blue, red, and orange denote single-phase CS-I, TS-I, and CS-II; gray marks two-phase coexistence gaps; solid brown and teal dash-dot lines indicate $T_{\mathrm{4ph}} = 277.37\,\mathrm{K}$ and $T_{\mathrm{ice}} = 272.42\,\mathrm{K}$; dotted black lines and circles mark $(z_2 = 0.42, T = 273.15\,\mathrm{K})$. (b) Isothermal $(z_2, r)$ slice at $T = 273.15\,\mathrm{K}$ (colors match Fig.~\ref{fig:fig3}); the dashed black line traces $z_2 = 0.42$. (c) Stacked vertical bar chart of equilibrium water-mole fractions (summing to $1.0$) as $r$ increases discretely from $0.050$ to $0.138$ at $z_2 = 0.42$ (light blue: liquid water $L_w$; blue: CS-I; red: TS-I; orange: CS-II; vertical dashed lines mark phase-assemblage boundaries).}
+  \label{fig:fig5}
+\end{figure}
+
+Above $T_{\mathrm{4ph}} = 277.37\,\mathrm{K}$, both the fluid-rich limit [Fig.~\ref{fig:fig5}(a1)] and the water-rich limit [Fig.~\ref{fig:fig5}(a2)] display a red single-phase TS-I region flanked by two gray two-phase gaps. Below $T_{\mathrm{4ph}}$, however, the fluid-rich limit retains a wide TS-I domain whereas the water-rich limit contains only a single wide gray CS-I + CS-II gap. Consequently, the state $(z_2 = 0.42, T = 273.15\,\mathrm{K})$ lies inside single-phase TS-I in Fig.~\ref{fig:fig5}(a1) and inside the CS-I + CS-II gap in Fig.~\ref{fig:fig5}(a2). Moving upward along the dashed path in Fig.~\ref{fig:fig5}(b) crosses the CS-I + CS-II band, the yellow tie-triangle, and the TS-I + CS-II band before entering pure TS-I.
+
+Lever-rule evaluation [Fig.~\ref{fig:fig5}(c)] gives five sequential phase assemblages as $r$ increases from $0.050$ to $0.138$:
+\begin{enumerate}
+  \item $r = 0.0500$--$0.0993$: $L_w + \CSI + \CSII$ (the liquid-water fraction decreases linearly to zero).
+  \item $r = 0.0993$--$0.1033$: two-phase $\CSI + \CSII$.
+  \item $r = 0.1033$--$0.1178$: three-phase $\CSI + \TSI + \CSII$ (TS-I grows rapidly while CS-I vanishes).
+  \item $r = 0.1178$--$0.1253$: two-phase $\TSI + \CSII$.
+  \item $r \ge 0.1253$: pure single-phase TS-I (water-mole fraction $1.000$).
+\end{enumerate}
+
+\subsection{Metastability Verification of HS-I}
+\label{subsec:hs1}
+
+Across all tested conditions ($P = 15$, $20$, $30$, $40$, $50$, $100$, $150$, $200$, $300$, and $350\,\mathrm{bar}$; $T = 250$, $260$, $270$, $273.15$, $280$, and $283\,\mathrm{K}$; $y_2 \in [0, 1]$), HS-I remained less stable than the winning polymorph among CS-I, TS-I, and CS-II. The smallest margin $\Phi^{\HSI} - \min_{S \in \{\CSI, \TSI, \CSII\}} \Phi^S$ was $+0.1510\,\mathrm{kJ/mol}$ (at $300\,\mathrm{bar}$, $283.0\,\mathrm{K}$, and $y_2 = 1.0$), and the margin at the triple point ($100\,\mathrm{bar}$, $273.15\,\mathrm{K}$) was $+0.1864\,\mathrm{kJ/mol}$.
+
+%======================================================================
+\section{Discussion}
+\label{sec:discussion}
+%======================================================================
+
+\subsection{Mechanism Behind the Eutectic Valley and Five-Phase Quintuple Point}
+
+As established for ideal-gas vdWP mixtures~\citep{matsumoto2026b}, convexity of the grand potential constrains possible sequences of structural transitions. For $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ at $P \ge 40\,\mathrm{bar}$, the ideal-gas model yields a monotonic CS-I $\to$ TS-I curve because the $\mathrm{CH_3CF_3}$ fugacity grows without bound, favoring the denser TS-I lattice with higher $5^{12}6^2$ and $5^{12}6^3$ cage occupancies over CS-II. In the real fluid, vapor-pressure saturation and low liquid compressibility cap the $\mathrm{CH_3CF_3}$ fugacity, pinning $T_{\mathrm{diss}}(1)$ near $283.4\,\mathrm{K}$ and keeping CS-II stable at $y_2 = 1$. As a result, TS-I occupies a eutectic valley between CS-I and CS-II.
+
+The five-phase quintuple point at $25.99\,\mathrm{bar}$ and $279.39\,\mathrm{K}$ ($W + \CSI + \TSI + \CSII + F$) sets the exact lower pressure bound for TS-I to appear on the three-phase dissociation curve. Below that pressure (for example, at $20\,\mathrm{bar}$), the interior triple point remains inside the hydrate stability domain, but the fluid boundary recedes toward water-rich fugacities so that TS-I stays submerged below the dissociation ridge. This boundary does not exist in two-structure (CS-I/CS-II) systems.
+
+\subsection{Re-Entrant Closure of the Triple-Point Prism and Molar-Volume Differences}
+
+The lower ice-region four-phase branch $T_{w,\mathrm{lo}}$ in Fig.~\ref{fig:fig1}(h) ($243.94\,\mathrm{K}$ at $100\,\mathrm{bar}$ and $255.06\,\mathrm{K}$ at $200\,\mathrm{bar}$) arises from the ordering of empty-hydrate molar volumes: $V_m^{\CSII}\ (23.040) > V_m^{\TSI}\ (22.789) > V_m^{\CSI}\ (22.723\,\mathrm{cm^3/mol})$. Increasing pressure destabilizes the more expanded CS-II lattice relative to CS-I and TS-I, shifting the triple point until a second root of $\Phi^* = 0$ enters from low temperature within ice~$I_h$. The upper and lower branches merge on $T_{\mathrm{ice}}(P)$ at $338.16\,\mathrm{bar}$ and $270.67\,\mathrm{K}$, closing the triple-point window into a bounded arch in $(T, P)$ space. Above $338.16\,\mathrm{bar}$, TS-I bridges the water and fluid boundaries at all temperatures, eliminating direct CS-I + CS-II coexistence.
+
+Similarly, the stability of TS-I in pure $\mathrm{CH_3CF_3}$ at $100\,\mathrm{bar}$ and $T \le 261.49\,\mathrm{K}$ reflects stabilization of the denser TS-I polymorph relative to CS-II through both the molar-volume difference and selective occupation of the Wyckoff \code{8j} $5^{12}6^2$ cage.
+
+\subsection{Implications for High-Pressure Closed-Cell Experiments}
+
+These 2D and 3D diagrams offer two practical guides for experimental searches using high-pressure in situ powder X-ray diffraction. First, even at pressures where TS-I is absent from the dissociation curve (such as $20\,\mathrm{bar}$), TS-I exists inside the non-stoichiometric region near the VLE crease between $265.5$ and $271.4\,\mathrm{K}$ in coexistence with ice~$I_h$. Measurements restricted to vapor-phase, excess-water dissociation conditions would miss that window.
+
+Second, in the liquid-water regime at $100\,\mathrm{bar}$ and $273.15\,\mathrm{K}$, loading excess water at a hydrate guest composition of $z_2 = 0.42$ produces only a mixture of CS-I and CS-II [Fig.~\ref{fig:fig5}(c), $r < 0.099$]. Reducing water content so that $r \ge 0.1253$ shifts equilibrium to 100\% single-phase TS-I. This transition extends the water-ratio-driven switching reported for $\mathrm{CH_4} + \mathrm{C_2H_6}$~\citep{matsumoto2026} to three competing structures and identifies water-to-guest loading as a direct experimental control variable.
+
+\subsection{Model Limitations and Scope}
+
+Five limitations define the scope of our predictions. First, TS-I formation in $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ mixtures has not yet been confirmed experimentally by diffraction. Second, the cage free energies use rigid TIP4P/Ice lattices and Eq.~\eqref{eq:mue} assumes constant $V_m^S$, neglecting guest-induced lattice expansion and differences in compressibility; validation against the high-pressure transition of pure HFC-134a ($65\,\mathrm{MPa}$)~\citep{katsuta2013,matsumoto2026d} suggests that rigid lattices slightly overestimate transition pressures while preserving qualitative polymorph ordering. Third, PR-EOS uses $k_{ij} = 0$, so quantitative VLE dome boundaries and the quintuple pressure ($25.99\,\mathrm{bar}$) may shift modestly when tuned to experimental VLE data. Fourth, aqueous guest solubility (especially $\mathrm{CO_2}$ lowering $a_w$) is neglected. Fifth, the composition $y_2$ on our plots refers to the equilibrium fluid phase rather than the overall feed composition of a closed cell. Systematic sensitivity sweeps over non-zero $k_{ij}$ and $a_w < 1$ remain important next steps.
+
+%======================================================================
+\section{Conclusions}
+\label{sec:conclusion}
+%======================================================================
+
+We applied a nine-cage Wyckoff-resolved vdWP grand-potential formulation coupled with narrow-lens PR-EOS + VLE calculations to binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ mixtures, producing non-stoichiometric 2D and 3D phase diagrams encompassing CS-I, TS-I, and CS-II competition. Three-structure features absent from two-structure mixtures emerge within a unified framework: a liquefaction-induced eutectic TS-I valley, an interior three-hydrate prism with re-entrant closure inside ice~$I_h$, a five-phase quintuple point at $25.99\,\mathrm{bar}$ and $279.39\,\mathrm{K}$, a $20\,\mathrm{bar}$ VLE crease traversing all three polymorphs sequentially, and water-ratio-driven conversion into single-phase TS-I. Under the stated assumptions (rigid lattices, constant $V_m^S$, $k_{ij} = 0$, and $a_w = 1$), future work should quantify shifts under non-zero $k_{ij}$ and $a_w < 1$, extend the workflow to related candidate pairs ($\mathrm{CH_3CF_3} + \mathrm{C_2H_6}$ and $\mathrm{CF_3Cl} + \mathrm{C_2H_6}$)~\citep{matsumoto2026d}, and test these predictions via flexible-lattice molecular dynamics and high-pressure diffraction experiments.
+
+%======================================================================
+\section*{Data, Code, and Agent-Native Research Artifact}
+%======================================================================
+
+All code, verification tests, extracted datasets, machine-readable claims (\code{claims.yaml}), exploration logs (\code{EXPLORATION.md}), and plotting code (\code{generate\_figures.py}) are packaged as a dual-licensed (MIT/CC-BY-4.0) \textbf{Agent-Native Research Artifact} at \url{https://github.com/vitroid/M2026N} (its Software Heritage release identifier will be assigned after the initial push and annotated tag). Upstream datasets and the pinned library are permanently archived on Software Heritage:
+\begin{itemize}
+  \item Upstream dataset (\code{M2026D} v1.0):\\
+    {\footnotesize\href{https://archive.softwareheritage.org/swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f}{\nolinkurl{swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f}}}
+  \item Companion library \code{vdwp} (tag \code{M2026D}):\\
+    {\footnotesize\href{https://archive.softwareheritage.org/swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436}{\nolinkurl{swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436}}}
+\end{itemize}
+Automated claim verification runs with \code{uv run python -m unittest discover -s tests -v}, and figures regenerate with \code{uv run python generate\_figures.py}.
+
+%======================================================================
+\section*{Acknowledgments and Disclosure of Generative AI Use}
+%======================================================================
+
+This work was supported by JSPS KAKENHI (Grant No.~24K22187), the JSPS Program for Forming Japan's Peak Research Universities (J-PEAKS, Grant No.~JPJS00420230010), and computational resources provided by the Research Center for Computational Science, Okazaki, Japan (Project 26-IMS-C031). The author thanks Hideki Tanaka for insightful discussions on clathrate hydrate thermodynamics and phase diagrams. During the preparation of this study, the author collaborated with a generative AI assistant (Google Gemini) for code implementation, verification and plotting scripts, literature verification, and manuscript drafting. The author led the physical formulation and problem design, verified all equations, numerical results, figures, and cited references, and takes full responsibility for the scientific content of this work.
+
+\bibliographystyle{aipnum4-2}
+\bibliography{references}
+
+\end{document}

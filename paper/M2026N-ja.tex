@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{ltjsarticle}
+
+% Layout and typography
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\graphicspath{{../figures/}}
+
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\CSI}{\mathrm{CS\text{-}I}}
+\newcommand{\CSII}{\mathrm{CS\text{-}II}}
+\newcommand{\TSI}{\mathrm{TS\text{-}I}}
+\newcommand{\HSI}{\mathrm{HS\text{-}I}}
+
+\title{\Large\textbf{$\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合包接水和物の\\非化学量論 2D/3D 相図とガス液化効果}\\[6pt]
+\normalsize\textit{Non-Stoichiometric 2D/3D Phase Diagrams and Gas-Liquefaction Effects in Binary $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ Clathrate Hydrates}}
+
+\author{松本 正和（Masakazu Matsumoto）\thanks{Email: \texttt{vitroid@gmail.com}}\\
+\small 岡山大学 異分野基礎科学研究所（〒700-8530 岡山市北区津島中 3-1-1）}
+
+\date{{\the\year}年{\the\month}月{\the\day}日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+包接水和物は、温度・圧力・組成に応じてゲスト/水比と安定結晶構造が連続的に変化する非化学量論結晶である。従来の混合水和物相図は三相分解曲線のみを示しており、単相組成幅や多構造共存、ガス液化の効果が 3 次元組成空間でどう現れるかは未解明であった。本研究では、二酸化炭素と 1,1,1-トリフルオロエタンの混合系に対し、9 種の非等価ケージを区別した van der Waals--Platteeuw グランドポテンシャル定式化と実在流体状態方程式・凸包気液平衡を組み合わせ、混合調整パラメータなしで 2 次元・3 次元相図を算出した。40~bar（4.0~MPa）以上ではガス液化により理想気体の単調な解離曲線（立方晶構造 I から正方晶構造 I）が立方晶構造 II を伴う共晶谷型へ転換する。100~bar の 277.37~K 以下には 3 結晶共存プリズムが形成され、5 相五重点（25.99~bar, 279.39~K）と氷領域頂点（338.16~bar, 270.67~K）で閉じる。さらに 100~bar・273.15~K で水量を減らすと、2 構造混合物から純単相の正方晶構造 I へ転換する。ガス液化と水/ゲスト比がいずれも正方晶構造 I の安定域を強く支配する。
+\end{abstract}
+
+%======================================================================
+\section{序論}
+\label{sec:intro}
+%======================================================================
+
+包接水和物（ガスハイドレート）は、水素結合で結ばれた水分子が多面体ケージの骨格を作り、その内部に小分子のゲストを包接した結晶性の化合物である\citep{vdwp1959,sloan2008}。空の水和物骨格は通常の氷（$I_h$）や液相水（$L_w$）より熱力学的に不安定であるため、結晶を維持するには一定割合以上のケージをゲスト分子で占有する必要がある。ただしケージ占有率は単一の化学量論値に固定されず、温度、圧力、およびゲストの化学ポテンシャルに応じて連続的に変化する。したがって、分解境界より低温側にある単相水和物は、水リッチ境界と流体リッチ境界の間で有限のゲスト/水モル比の幅をもって安定に存在する\citep{tanaka2018a,tanaka2018b}。
+
+本論文では、安定な純水相を $W \in \{I_h, L_w\}$、水和物相を $H$、気液を区別しないゲスト流体相を $F$ と表記する。また、気相と液相の相分離を明示するときは気相 $V$ と液相 $L$ を区別する。混合ガスの包接水和物では、ゲスト組成に応じて複数の結晶構造が競合する。代表的な結晶多形は立方晶構造 I（CS-I、空間群 $Pm\bar{3}n$、単位胞あたり 46 水分子）と立方晶構造 II（CS-II、空間群 $Fd\bar{3}m$、単位胞あたり 136 水分子）である。これに対して正方晶構造 I（TS-I、空間群 $P4_2/mnm$、単位胞あたり 172 水分子）は極めて希少であり、中性ゲスト分子による単結晶構造は長らく $\mathrm{Br_2}$ 水和物でのみ確立されてきた\citep{udachin1997}。なお、本研究では競合確認相として六方晶構造 I（HS-I、単位胞あたり 80 水分子）も評価に含める。
+
+従来の混合水和物研究は、主に流体相中の第 2 ゲストモル分率 $y_2$ に対する三相分解曲線 $T_{\mathrm{diss}}(y_2)$ を議論してきた\citep{sloan2008,parrish1972,holder1980}。しかし三相分解曲線は、水とゲスト流体がともに過剰に存在する条件での生成開始点しか示さない。密閉容器内で一方の相が消費されたときに単相水和物がどのような組成幅と形状を占めるか、また水/ゲスト比の変化だけで構造転移が起こり得るかを知るには、水和物組成空間における非化学量論相図が必要である。この課題に対し、Tanaka ら\citep{tanaka2018a,tanaka2018b}は van der Waals--Platteeuw（vdWP）理論\citep{vdwp1959}に基づく統計熱力学的な解析により、単成分水和物の二相共存条件（$W + H$ および $H + V$）と非化学量論の組成温度相図を初めて定式化した。その後、Matsumoto\citep{matsumoto2026}はこの定式化を競合する結晶構造（CS-I と CS-II）をもつ混合ガス系へ拡張し、有効ゲストフガシティー空間のグランドポテンシャル表現、氷 $I_h$ と液相水 $L_w$ の自動切替、および Peng--Robinson 状態方程式（PR-EOS）\citep{peng1976}に基づく気液平衡（VLE）の凸包決定を組み込むことで、定圧 3 次元（3D）非化学量論相図を構成した。続いて Matsumoto\citep{matsumoto2026b}は、理想気体 vdWP 理論の凸性がもたらす傾き単調性定理を用いて 2 構造（CS-I/CS-II）の 2 成分相図を 6 つのトポロジー族（包晶型の 2 族と共晶型の 4 族）に分類し、共晶ピンチオフ（組成温度空間で単相水和物領域が水過剰＋流体過剰の領域に分断される現象）や VLE クリース（気液共存の 3 相 $H + V + L$ が作る尾根状の境界線）の 3D 幾何を整理した。
+
+一方、TS-I を形成し得る実在の低反応性分子の探索においては、Matsumoto と Tanaka\citep{matsumoto2022}による仮想球対称ゲストの理論研究を踏まえ、Matsumoto\citep{matsumoto2026d}が全原子配置自由エネルギー計算と全 9 種類の結晶学的非等価ケージの分離を統合して 46 分子を系統的にスクリーニングした。その過程で、TS-I の 16 個の 14 面体（$5^{12}6^2$）が 2 種類の 8 重 Wyckoff サイト（\code{8i} および \code{8j}）へ分裂し、やや広い \code{8j} サイトが実在分子の TS-I 安定化に大きく寄与することが見出された。さらに、混合系への調整パラメータを用いずに各純成分を単一実験点のみに較正した結果、$\mathrm{CO_2} + \mathrm{CH_3CF_3}$（冷媒名 HFC-143a）が広い単相 TS-I 安定域を示す有力な混合候補として抽出された\citep{matsumoto2026d}。
+
+しかし、Matsumoto\citep{matsumoto2026d}の解析は固定 $(T, P)$ での等温 $P$--$y_2$ 相図にとどまっており、先行研究\citep{matsumoto2026,matsumoto2026b}で導入された非化学量論 2 次元（2D）/3D 相図の視点では未検討であった。特に、以下の 3 つの問いが未解決のまま残されていた。
+\begin{enumerate}
+  \item 3 つの結晶構造（CS-I、TS-I、および CS-II）が同時に競合するとき、2D 等温断面および 3D 非化学量論空間において、単相領域・二相共存帯・3 結晶三重共存領域はどのような幾何学的構造を作るのか。
+  \item $\mathrm{CO_2}$ と $\mathrm{CH_3CF_3}$ のガス液化（PR-EOS および二成分 VLE）は、理想気体近似と比較して三相分解曲線のトポロジー、TS-I の出現範囲、および 3D 相図の VLE クリースをどのように変化させるのか。
+  \item 温度、圧力、および水和物のゲスト組成を固定した密閉系において、ゲスト/水モル比 $r$ のみを変えることで平衡混合物から純単相 TS-I を得られるのか。
+\end{enumerate}
+
+本研究は、$\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合系に対して 9 ケージ Wyckoff 分離 vdWP グランドポテンシャル定式化と狭幅レンズ対応の凸包 VLE 計算を適用し、これら 3 つの問いに答えることを目的とする。
+
+%======================================================================
+\section{理論および計算手法}
+\label{sec:methods}
+%======================================================================
+
+\subsection{全 9 種類の非等価ケージを区別した 3 構造グランドポテンシャル定式化}
+\label{subsec:vdwp}
+
+複数の結晶構造が競合する 3 成分系において、水和物の組成 $(r_1, r_2)$ を入力して 3 枚の自由エネルギー曲面に対する共通接平面を直接求めることは数値的に煩雑である。本研究ではこの困難を避けるため、独立変数として温度 $T$、全圧 $P$、および有効ゲストフガシティー $\bm{f} = (f_1, f_2)$ を入力にとり、各結晶構造の水化学ポテンシャルと水和物組成を直接出力するグランドポテンシャル定式化\citep{matsumoto2026}を用いる。
+
+競合する包接水和物の結晶構造 $S \in \{\CSI, \TSI, \CSII\}$ を主対象とし、準安定性確認のため HS-I を補助的に評価する。各結晶構造の単位胞あたりの水分子数 $N_w^S$、非等価ケージ $c$ の個数比 $\alpha_c^S = N_c^S / N_w^S$ は以下の通りである。
+\begin{itemize}
+  \item \textbf{CS-I}（$N_w = 46$）: \code{CS1\_12}（$5^{12}$、2 個）および \code{CS1\_14}（$5^{12}6^2$、6 個）。
+  \item \textbf{TS-I}（$N_w = 172$）: \code{TS1\_12a}（$5^{12}$、8 個）、\code{TS1\_12b}（$5^{12}$、2 個）、\code{TS1\_14i}（$5^{12}6^2$ の Wyckoff \code{8i} サイト、8 個）、\code{TS1\_14j}（$5^{12}6^2$ の Wyckoff \code{8j} サイト、8 個）、および \code{TS1\_15}（$5^{12}6^3$、4 個）。
+  \item \textbf{CS-II}（$N_w = 136$）: \code{CS2\_12}（$5^{12}$、16 個）および \code{CS2\_16}（$5^{12}6^4$、8 個）。
+  \item \textbf{HS-I}（競合確認相、$N_w = 80$）: \code{CS1\_12}（6 個）、\code{CS1\_14}（4 個）、および \code{TS1\_15}（4 個）。
+\end{itemize}
+
+ゲスト成分を成分 1（$\mathrm{CO_2}$）および成分 2（$\mathrm{CH_3CF_3}$）とし、$\beta = 1/(RT)$（$R$ は気体定数）と定義する。実際の計算は、$(T, P)$ のみで決まる基準量を先に評価する第 1 段階と、試行点 $\bm{f} = (f_1, f_2)$（$f_k = \kB T \exp(\beta \mu_k)$、$\kB$ はボルツマン定数、$\mu_k$ はゲスト $k$ の化学ポテンシャル）を入力して各構造の安定性と組成を評価する第 2 段階に分かれる。
+
+\textbf{第 1 段階（$(T, P)$ のみで決まる量）.} まず温度 $T$ のみから、各ケージ $c$ におけるゲスト $k$ の Langmuir 定数 $C_{c,k}(T) = (\kB T)^{-1} \exp[-\beta f_{k,c}(T)]$ を配置自由エネルギー $f_{k,c}(T)$（第~\ref{subsec:cage_fe}節）より算出する。次に、空の水和物骨格の化学ポテンシャル $\mu_e^S(P)$ を、基準圧 $P_0 = 5.0\,\mathrm{MPa}$（$273\,\mathrm{K}$）における剛体 4 サイト水モデル TIP4P/Ice\citep{abascal2005}の値\citep{matsumoto2022}を用いた線形体積項で求める。
+\begin{equation}
+  \mu_e^S(P) = \mu_e^S(P_0) + V_m^S (P - P_0).
+  \label{eq:mue}
+\end{equation}
+ここで空骨格の基準値（$\mathrm{kJ/mol}$）およびモル体積 $V_m^S$（$\mathrm{cm^3/mol}$）は、CS-I が $-59.8415$ および $22.723$、TS-I が $-59.7754$ および $22.789$、CS-II が $-59.9226$ および $23.040$、HS-I が $-59.6085$ および $22.827$ である。安定な純水相 $W \in \{I_h, L_w\}$ の参照化学ポテンシャル $\mu_w^W(T, P)$ は Parrish--Prausnitz および Holder の定式化\citep{parrish1972,holder1980}を用いて次式で与える。
+\begin{equation}
+  \mu_w^W(T, P) = \mu_e^{\CSI}(P) - \max\!\left[\Delta\mu_w^{\beta_{\CSI} - L}(T, P),\; \Delta\mu_w^{\beta_{\CSI} - \mathrm{ice}}(T, P)\right].
+  \label{eq:muw}
+\end{equation}
+式~\eqref{eq:muw}は圧力依存の氷融点 $T_{\mathrm{ice}}(P)$ において氷 $I_h$ と液相水 $L_w$ を自動的に切り替える。
+
+\textbf{第 2 段階（試行点 $(f_1, f_2)$ に対して評価する量）.} 単一占有 vdWP 理論\citep{vdwp1959}に従うと、ゲスト包接による水の化学ポテンシャル低下 $\Delta\mu_w^{H,S}$ と水和物のゲスト/水モル比 $\bm{r}^S = (r_1^S, r_2^S)$ は、それぞれ次式で直接計算される。
+\begin{equation}
+  \Delta\mu_w^{H,S}(T, \bm{f}) = -RT \sum_{c \in S} \alpha_c^S \ln\!\left[1 + C_{c,1}(T)\, f_1 + C_{c,2}(T)\, f_2\right],
+  \label{eq:dmuh}
+\end{equation}
+\begin{equation}
+  r_k^S(T, \bm{f}) = \sum_{c \in S} \alpha_c^S \frac{C_{c,k}(T)\, f_k}{1 + C_{c,1}(T)\, f_1 + C_{c,2}(T)\, f_2}, \qquad
+  r^S = r_1^S + r_2^S, \qquad
+  z_2^S = \frac{r_2^S}{r_1^S + r_2^S}.
+  \label{eq:comp}
+\end{equation}
+ここで $r^S$ は水和物中の全ゲスト/水モル比、$z_2^S$ は包接ゲスト中の $\mathrm{CH_3CF_3}$ モル分率を表す。純水相基準の相対化学ポテンシャルを $\Phi^S(T, P, \bm{f}) = \mu_e^S(P) + \Delta\mu_w^{H,S}(T, \bm{f}) - \mu_w^W(T, P)$ と定義すると、$\Phi^W \equiv 0$ となる。平衡流体曲線 $\mathcal{C}_F(T, P)$（第~\ref{subsec:eos}節）と原点で囲まれた領域 $\mathcal{D}_F(T, P)$ 内において、最安定な相は $\min(0, \Phi^{\CSI}, \Phi^{\TSI}, \Phi^{\CSII})$ を与えるスカラー比較によって一意に決定される\citep{matsumoto2026}。
+
+3 成分系（$C = 3$）のギブズの相律より、定圧では自由度 $F_P = 4 - \Pi$、定温・定圧では $F_{T,P} = 3 - \Pi$ である。したがって、単相水和物（$\Pi = 1$）は $(r_1, r_2, T)$ 空間の 3D 体積を占める。2 構造共存（$\Phi^\alpha = \Phi^\beta \le 0$、$\Pi = 2$）は等温断面で 1 次元曲線とタイライン帯を成す。3 構造同時共存（$\Phi^{\CSI} = \Phi^{\TSI} = \Phi^{\CSII} \le 0$、$\Pi = 3$）は等温 $(f_1, f_2)$ 断面で孤立点、$(r_1, r_2)$ 断面で 3 結晶の tie-triangle（三重共存三角形）となり、温度に沿って柱状のプリズムを形成する。この三重共存点が水側境界（$\Phi^* = 0$）または流体側境界（$s^* = s_F(\theta^*)$）に到達する点が 4 相不変点（$T_{\mathrm{4ph}}$、$\Pi = 4$）であり、両 4 相境界が $(P, T)$ 空間で交わる点が 5 相五重点（$W + \CSI + \TSI + \CSII + F$、$\Pi = 5$）である。
+
+\subsection{ケージ配置自由エネルギーおよび実験解離圧較正}
+\label{subsec:cage_fe}
+
+全 9 種類のケージにおける $\mathrm{CO_2}$ および $\mathrm{CH_3CF_3}$ の配置自由エネルギー $f_{k,c}(T)$ は、先行研究\citep{matsumoto2026d}において TIP4P/Ice ホスト格子（各ケージにつき独立な 4 個のプロトン配置）と全原子 OPLS-AA ゲスト力場を用いて 255--285~K の範囲で算出された値を使用した。任意の温度 $T$ での評価には、これら 8 温度点（255.00, 260.00, 265.00, 270.00, 273.15, 276.00, 280.00, 285.00~K）に対する 3 次スプライン補間を用いた。255--285~K の範囲における線形近似からの最大偏差は $\mathrm{CO_2}$ で $0.0058\,\mathrm{kJ/mol}$ 以下、$\mathrm{CH_3CF_3}$ で $0.0103\,\mathrm{kJ/mol}$ 以下であり、補間誤差は極めて小さい。
+
+純成分ごとの系統誤差を補正するため、ケージ非依存の一様なシフト $\delta f_k$ を各ゲストの全ケージ自由エネルギーに加えた。本論文では圧力を慣用単位の $\mathrm{bar}$ または SI 単位の $\mathrm{MPa}$ で表記する（$1\,\mathrm{MPa} = 10\,\mathrm{bar}$）。較正には $273.15\,\mathrm{K}$ における文献実験解離圧の単一点のみを用いた。すなわち $\mathrm{CO_2}$ は $12.56\,\mathrm{bar}$（$1.256\,\mathrm{MPa}$、CS-I）\citep{sloan2008}に一致するよう $\delta f_{\mathrm{CO_2}} = -3.892\,\mathrm{kJ/mol}$、$\mathrm{CH_3CF_3}$ は Hashimoto ら\citep{hashimoto2010}の上側四重点データから得られる $0.841\,\mathrm{bar}$（$0.0841\,\mathrm{MPa}$、CS-II）に一致するよう $\delta f_{\mathrm{CH_3CF_3}} = -8.908\,\mathrm{kJ/mol}$ と決定した。混合系に対する調整パラメータは一切用いていない。また、水相へのゲスト溶解は無視して純水活量 $a_w = 1$ とした。
+
+\subsection{実在流体状態方程式と狭幅気液平衡の凸包決定}
+\label{subsec:eos}
+
+実在流体のフガシティー $(f_1, f_2)$ は、PR-EOS\citep{peng1976}とアメリカ国立標準技術研究所（NIST）の臨界定数を用いて計算した。各成分の臨界温度 $T_c$、臨界圧力 $P_c$、偏心因子 $\omega$ は、$\mathrm{CO_2}$ が $304.13\,\mathrm{K}$、$7.377\,\mathrm{MPa}$、$0.2239$ であり、$\mathrm{CH_3CF_3}$ が $345.86\,\mathrm{K}$、$3.761\,\mathrm{MPa}$、$0.2615$ である。二成分相互作用パラメータの基準値は $k_{ij} = 0$ とした。
+
+二成分混合物の気液平衡（VLE）を扱うため、モル分率 $y_2 \in [0, 1]$ にわたって無次元モルギブズエネルギー $g_m(y_2) = (1 - y_2)\ln f_1 + y_2 \ln f_2$ を計算し、下側凸包（Maxwell 共通接線）を構成して不安定および準安定分枝を除去した。特に高圧域や純成分飽和圧近傍では VLE 共存幅 $\Delta y_2 = y_{2,L} - y_{2,V}$ が小さくなるため、幅 $10^{-4}$ 以上かつ弦からの過剰ギブズエネルギーが $10^{-7}$ を超える非凸区間をすべて検出し、両端を局所再分割して VLE ピンチ $(f_1^{\mathrm{VLE}}, f_2^{\mathrm{VLE}})$ を決定した。また、ガス液化の効果を分離して比較するため、理想気体近似（$f_1 = (1 - y_2)P$、$f_2 = y_2 P$、VLE なし）による計算も同一条件で実施した。
+
+\subsection{相図構成の計算手順}
+\label{subsec:workflow}
+
+第~\ref{subsec:vdwp}節から第~\ref{subsec:eos}節の入力、中間量、および各種相図出力の依存関係を図式~1 に示す。
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!65, rounded corners=3pt, fill=white, align=center, inner sep=4.5pt, line width=0.6pt},
+  input/.style={box, fill=blue!6, draw=blue!50!black},
+  stage/.style={box, fill=gray!8, draw=black!65},
+  outbox/.style={box, fill=orange!10, draw=orange!60!black},
+  arr/.style={-{Stealth[length=4.5pt,width=3.5pt]}, line width=0.65pt, draw=black!75}
+]
+  \node[input, text width=4.4cm] (d1) {9 ケージ $f_{k,c}(T)$\\+ $273.15\,\mathrm{K}$ 較正値};
+  \node[input, text width=4.4cm, right=0.55cm of d1] (d2) {空骨格 $\mu_e^S(P_0), V_m^S$\\および純水/氷定数};
+  \node[input, text width=4.4cm, right=0.55cm of d2] (d3) {NIST 臨界定数\\$(T_c, P_c, \omega),\; k_{ij}=0$};
+
+  \node[input, text width=3.2cm, below=0.45cm of d2] (tp) {入力条件 $(T, P)$};
+
+  \node[stage, text width=4.4cm, below=1.45cm of d1] (s1) {Langmuir 定数 $C_{c,k}(T)$\\（温度 $T$ のみ）};
+  \node[stage, text width=4.4cm, below=1.45cm of d2] (s2) {式~\eqref{eq:mue}: $\mu_e^S(P)$\\式~\eqref{eq:muw}: $\mu_w^W(T,P)$};
+  \node[stage, text width=4.4cm, below=1.45cm of d3] (s3) {PR-EOS + 下側凸包\\$\mathcal{C}_F(T,P),\; s_F(\theta),\;$ VLE ピンチ};
+
+  \node[stage, text width=6.2cm, below=0.75cm of s2, xshift=-2.3cm] (fval) {式~\eqref{eq:dmuh}: $\Phi^S(T,P,f_1,f_2)$ の比較\\境界・2 構造共存線・三重共存点の特定};
+  \node[outbox, text width=5.6cm, right=0.7cm of fval] (map) {式~\eqref{eq:comp}: $(r_1^S, r_2^S), r^S, z_2^S$ へ写像\\単相・2 相帯・3 結晶三角形（表~\ref{tab:calc_modes}）};
+
+  \draw[arr] (d1.south) -- (s1.north);
+  \draw[arr] ([xshift=-1.95cm]d2.south) -- ([xshift=-1.95cm]s2.north);
+  \draw[arr] (d3.south) -- (s3.north);
+  \draw[arr] (tp.west) -| ([xshift=0.9cm]s1.north);
+  \draw[arr] (tp.south) -- (s2.north);
+  \draw[arr] (tp.east) -| ([xshift=-0.9cm]s3.north);
+  \draw[arr] (s1.south) -- ++(0,-0.32) -| ([xshift=-1.6cm]fval.north);
+  \draw[arr] (s2.south) -- ++(0,-0.32) -| (fval.north);
+  \draw[arr] (s3.south) -- ++(0,-0.32) -| ([xshift=1.8cm]fval.north);
+  \draw[arr] (fval) -- (map);
+\end{tikzpicture}\\[4pt]
+{\small\textbf{図式 1.} 入力パラメータ、$(T, P)$ に依存する基準量、PR-EOS + VLE 流体境界、および式~\eqref{eq:dmuh}・\eqref{eq:comp} の評価と組成写像の流れ。}
+\end{center}
+\vspace{4pt}
+
+等温断面では、極角 $\theta = \arctan(f_2/f_1)$ に沿って水側境界（$W + H$）、流体側境界（$H + F$）、ピンチオフ角、内部 3 結晶三重共存点、および VLE ピンチ角の近傍を細分化した。3 結晶三重共存点は $(\ln f_1, \ln f_2)$ 空間での多初期値求根により残差 $10^{-9}\,\mathrm{kJ/mol}$ 未満で特定した。各 2 構造共存曲線は端点集合（水側頂点、流体側頂点、および内部三重共存点）から弦直交継続法により追跡し、第 3 構造に対して最安定となる区間のみを 2 相共存帯として抽出した。これらを式~\eqref{eq:comp}で組成空間へ写像すると、$(f_1, f_2)$ 平面の 0 次元三重共存点は $(r_1, r_2)$ 平面の 2D tie-triangle に、1 次元の 2 構造共存曲線は 2D のタイライン帯に、2D の単相領域は 2D の単相ポリゴンにそれぞれ対応する。各種計算の入力、解く条件、および出力の対応を表~\ref{tab:calc_modes}にまとめる。
+
+\begin{table}[ht]
+  \centering
+  \caption{本研究で実施する 4 種類の相図計算における入力、解く条件、および出力。}
+  \label{tab:calc_modes}
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+    \toprule
+    計算内容 & 外側で動かす入力 & 各点で解く条件 & 出力 \\
+    \midrule
+    等温 2D 断面と 3D 積層 & 固定 $P$、離散化した $T$ & $\mathcal{D}_F(T, P)$ 内の最小 $\Phi^S$ 領域、2 構造境界 $\Phi^\alpha = \Phi^\beta$、および三重共存点 & $(f_1, f_2)$ および $(r_1, r_2)$ の単相ポリゴン、2 相帯、3 結晶三角形、3D 体積 \\
+    \addlinespace[3pt]
+    三相分解曲線 $T_{\mathrm{diss}}(y_2)$ & 固定 $P$、$y_2 \in [0, 1]$ & 各構造について $\Phi^S(T, P, f_1(T, y_2), f_2(T, y_2)) = 0$ を $T$ で求根 & 最安定分解温度、4 相不変点 $Q_1, Q_2$、および 4 相 VLE プラトー \\
+    \addlinespace[3pt]
+    三重共存点の軌跡と五重点 & $P$ を $10$--$338\,\mathrm{bar}$ 走査 & 三重共存点で $\Phi^* = 0$（水側）と $s^* = s_F$（流体側）を $T$ で求根 & 2 本の 4 相境界 $T_{w,\mathrm{hi}}, T_{w,\mathrm{lo}}, T_F$ と 5 相五重点 \\
+    \addlinespace[3pt]
+    固定 $z_2$ の水/ゲスト比転換 & 固定 $(T, P, z_2)$、$r$ を走査 & $(r_1, r_2) = (r(1 - z_2), rz_2)$ が属する単相・共存領域における重心座標（レバー則） & 各共存相（$L_w$, CS-I, TS-I, CS-II）の水モル分率 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%======================================================================
+\section{結果}
+\label{sec:results}
+%======================================================================
+
+\subsection{ガス液化が三相解離曲線と \texorpdfstring{$P$--$T$}{P-T} 領域図に及ぼす効果}
+\label{subsec:fig1}
+
+図~\ref{fig:fig1}は、$P = 20, 35, 40, 50, 100, 200, 350\,\mathrm{bar}$ における $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合系の三相分解曲線 $T_{\mathrm{diss}}(y_2)$ を、PR-EOS + VLE（実線）と理想気体近似（黒点線）で比較した結果（図~\ref{fig:fig1}(a)--(g)）、および $P$--$T$ 領域図（図~\ref{fig:fig1}(h)）を示す。各圧力における主要数値（補足として $P = 300\,\mathrm{bar}$ を含む）を表~\ref{tab:pressure_scan}にまとめる。
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_pressure_and_liquefaction.pdf}
+  \caption{$\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合水和物のガス液化（PR-EOS + VLE）と理想気体近似の比較（$P = 20, 35, 40, 50, 100, 200, 350\,\mathrm{bar}$）、および $P$--$T$ 領域図。(a)--(g) は流体相の $\mathrm{CH_3CF_3}$ モル分率 $y_2$ に対する三相分解温度 $T_{\mathrm{diss}}$ [K] を示す。青線は CS-I、赤線は TS-I、橙線は CS-II の最安定曲線、各色の破線は準安定曲線、黒点線は理想気体近似による最安定曲線、黒丸は 4 相不変点（$W + H_\alpha + H_\beta + F$）、紫の太線と菱形は 4 相 VLE プラトー（$W + H + V + L$）を表す。(h) は圧力（対数軸 $10$--$450\,\mathrm{bar}$）と温度 [K] のトポロジー領域図であり、青破線は純 $\mathrm{CO_2}$ の飽和蒸気圧 $P_{\mathrm{sat}}(\mathrm{CO_2})$、橙破線は純 $\mathrm{CH_3CF_3}$ の飽和蒸気圧 $P_{\mathrm{sat}}(\mathrm{CH_3CF_3})$、青緑の一点鎖線は氷融点 $T_{\mathrm{ice}}(P)$、暗灰実線は最高分解温度、暗赤破線は TS-I の上限安定温度、赤実線は安定な $W + \CSI + \TSI + \CSII$ 境界（頂点 $270.7\,\mathrm{K}, 338\,\mathrm{bar}$ で $T_{\mathrm{ice}}$ 上に閉じるアーチ）、緑実線は安定な $\CSI + \TSI + \CSII + F$ 境界、黄色の星印は 5 相五重点（$279.39\,\mathrm{K}, 26.0\,\mathrm{bar}$）を示す。赤実線と緑実線はいずれも五重点で終端する。背景の塗り分けは各 $(T, P)$ での等温組成相図のトポロジーを表し、黄は 3 結晶三重共存三角形が存在する領域、淡桃は TS-I が水境界と流体境界を橋渡しし 3 結晶三角形が存在しない領域、白は TS-I が現れない領域（CS-I/CS-II のみ）、灰は最高分解温度以上の $W + F$ 領域である。}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{$\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合系における各圧力の三相分解曲線 $T_{\mathrm{diss}}(y_2)$ の主要特徴。}
+  \label{tab:pressure_scan}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}rrlllll@{}}
+    \toprule
+    $P$ [bar] & $T_{\mathrm{ice}}$ [K] & 理想気体序列（最高 $T$ [K]） & PR-EOS+VLE 序列 & $T_{\mathrm{diss}}(0) / T_{\mathrm{diss}}(1)$ [K] & 4 相不変点 $Q_1, Q_2$ ($y_2, T$ [K]) & 4 相 VLE プラトー（相, $T$ [K], $y_2$ 範囲） \\
+    \midrule
+    20  & 273.00 & CS-I $\to$ CS-II (288.17)       & CS-I $\to$ CS-II             & 276.89 / 283.37 & CS-I$\to$CS-II: (0.106, 277.45) & CS-II, 282.10, [0.323, 0.607] \\
+    35  & 272.90 & CS-I $\to$ TS-I $\to$ CS-II (290.95) & CS-I $\to$ TS-I $\to$ CS-II & 280.99 / 283.39 & CS-I$\to$TS-I: (0.329, 280.08); TS-I$\to$CS-II: (0.349, 280.12) & CS-I, 281.14, [0.076, 0.180] \\
+    40  & 272.86 & CS-I $\to$ TS-I (291.92)        & CS-I $\to$ TS-I $\to$ CS-II  & 281.84 / 283.40 & CS-I$\to$TS-I: (0.328, 280.14); TS-I$\to$CS-II: (0.353, 280.20) & CS-I, 281.88, [0.034, 0.079] \\
+    50  & 272.79 & CS-I $\to$ TS-I (293.53)        & CS-I $\to$ TS-I $\to$ CS-II  & 282.49 / 283.41 & CS-I$\to$TS-I: (0.327, 280.27); TS-I$\to$CS-II: (0.362, 280.35) & なし \\
+    100 & 272.42 & CS-I $\to$ TS-I (298.36)        & CS-I $\to$ TS-I $\to$ CS-II  & 282.89 / 283.43 & CS-I$\to$TS-I: (0.320, 280.86); TS-I$\to$CS-II: (0.408, 281.06) & なし \\
+    200 & 271.69 & CS-I $\to$ TS-I (302.66)        & CS-I $\to$ TS-I $\to$ CS-II  & 283.51 / 283.40 & CS-I$\to$TS-I: (0.303, 281.90); TS-I$\to$CS-II: (0.545, 282.42) & なし \\
+    300 & 270.95 & CS-I $\to$ TS-I (304.87)        & CS-I $\to$ TS-I $\to$ CS-II  & 283.99 / 283.29 & CS-I$\to$TS-I: (0.284, 282.82); TS-I$\to$CS-II: (0.914, 283.38) & なし \\
+    350 & 270.58 & CS-I $\to$ TS-I (305.63)        & CS-I $\to$ TS-I              & 284.21 / 283.88 & CS-I$\to$TS-I: (0.274, 283.25) & なし \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+理想気体近似では、$P = 20\,\mathrm{bar}$ では CS-I $\to$ CS-II、$P = 35\,\mathrm{bar}$ では CS-I $\to$ TS-I $\to$ CS-II となるが、$P \ge 40\,\mathrm{bar}$ では高 $y_2$ 側の全領域で TS-I が CS-II を上回り、単調な CS-I $\to$ TS-I 序列のみとなる。その最高分解温度は $P = 350\,\mathrm{bar}$ で $305.63\,\mathrm{K}$ に達する。
+
+これに対して PR-EOS + VLE を適用すると、純 $\mathrm{CH_3CF_3}$ 側の分解温度 $T_{\mathrm{diss}}(1)$ は $20$--$300\,\mathrm{bar}$ の範囲で $283.29$--$283.43\,\mathrm{K}$ に頭打ちとなり、CS-II が最安定相として維持される。$P = 20\,\mathrm{bar}$ では CS-I $\to$ CS-II の単一転移と CS-II 上の広い 4 相 VLE プラトー（$T = 282.10\,\mathrm{K}$、$y_2 \in [0.323, 0.607]$）が生じる。$P = 35$--$40\,\mathrm{bar}$ では、$\mathrm{CO_2}$ 側の CS-I 上に 4 相 VLE プラトーを残しつつ、中間組成に TS-I が安定化する共晶谷型の CS-I $\to$ TS-I $\to$ CS-II 序列が出現する。$P = 50$--$300\,\mathrm{bar}$ では三相分解曲線上の VLE プラトーは消失し、共晶谷の TS-I 組成幅は圧力の増加とともに広がる（$50\,\mathrm{bar}$ の $\Delta y_2 = 0.035$ から $300\,\mathrm{bar}$ の $\Delta y_2 = 0.630$ へ増加）。純 $\mathrm{CH_3CF_3}$ の CS-II $\to$ TS-I 転移圧は、先行研究\citep{matsumoto2026d}と整合する $273.15\,\mathrm{K}$ では $212.21\,\mathrm{bar}$ であるのに対し、より高温の三相分解曲線（約 $283.3\,\mathrm{K}$）上では $309.26\,\mathrm{bar}$ へ高圧シフトする。そのため $P = 300\,\mathrm{bar}$ では高 $y_2$ 端（$y_2 \in [0.914, 1.000]$）に狭い CS-II 領域が残る一方、$P = 350\,\mathrm{bar}$ では純 $\mathrm{CH_3CF_3}$ を含む高 $y_2$ 側の全領域で TS-I が最安定となり、三相分解曲線は再び CS-I $\to$ TS-I 序列をとる。
+
+図~\ref{fig:fig1}(h)（$P$--$T$ トポロジー領域図）において、安定な水側 4 相境界 $W + \CSI + \TSI + \CSII$（赤実線）は $P = 25.99\,\mathrm{bar}$・$T = 279.39\,\mathrm{K}$ の 5 相五重点（黄色星印）から高圧側へ向かって低温側へ傾き（$300\,\mathrm{bar}$ で $271.76\,\mathrm{K}$）、$P = 338.16\,\mathrm{bar}$・$T = 270.67\,\mathrm{K}$ の頂点（$T_{\mathrm{ice}}$ 上）で氷 $I_h$ 領域内の低温分枝 $T_{w,\mathrm{lo}}$ と合流して閉じたアーチを形成する（低温分枝は $P = 64.2\,\mathrm{bar}$ で $240\,\mathrm{K}$ に達する）。一方、安定な流体側 4 相境界 $\CSI + \TSI + \CSII + F$（緑実線）は $10\,\mathrm{bar}$ の $261.66\,\mathrm{K}$ から圧力の増加とともに高温側へ傾き、同じく五重点で終端する。したがって、3 結晶三重共存三角形は赤アーチの内側かつ緑線の左上側（黄色領域）に限り存在し、アーチの外側・上側（淡桃領域）では TS-I が水境界と流体境界を橋渡しする（表~\ref{tab:invariants}）。
+
+\subsection{\texorpdfstring{$100\,\mathrm{bar}$}{100 bar} における 2 次元等温断面と 3 結晶三重共存三角形}
+\label{subsec:fig2}
+
+図~\ref{fig:fig2}は、$P = 100\,\mathrm{bar}$（$10.0\,\mathrm{MPa}$）における $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合系の 2D 相図概観を示す。主要な不変点座標は表~\ref{tab:invariants}にまとめた。
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_atlas_100bar_2d.pdf}
+  \caption{$P = 100\,\mathrm{bar}$ における $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合水和物の 2D 相図（PR-EOS + 9 ケージ Wyckoff モデル）。(a) 三相分解曲線 $T_{\mathrm{diss}}(y_2)$。青は CS-I、赤は TS-I、橙は CS-II の最安定曲線（破線は準安定曲線）、黒丸は 4 相不変点 $Q_1$ と $Q_2$、茶破線は $T_{\mathrm{4ph}} = 277.37\,\mathrm{K}$、青緑一点鎖線は $T_{\mathrm{ice}} = 272.42\,\mathrm{K}$ を示す。(b) $T = 273.15\,\mathrm{K}$ の有効フガシティー平面 $(f_1, f_2)$ [MPa] における安定領域。黒実線は流体境界 $\mathcal{C}_F$、緑破線は液相水境界 $L_w + H$、黒破線は 2 構造共存境界、黄色星印は 3 結晶三重共存点を表す。(c) $T = 273.15\,\mathrm{K}$ の水和物組成平面 $(r_1, r_2)$。灰色の領域と細線は 2 相共存帯とタイライン、黄色三角形は CS-I + TS-I + CS-II 三重共存三角形、点線と一点鎖線は各構造の化学量論線（CS-I: $8/46$、CS-II: $24/136$、CS-II 大ケージ上限: $8/136$）、2 つの破線枠は (d1)（TS-I 領域: $r_1 \in [0.066, 0.080],\; r_2 \in [0.047, 0.060]$）および (d2)（CS-I 先端域: $r_1 \in [0.106, 0.122],\; r_2 \in [0.013, 0.028]$）で拡大する範囲を示す。(d1) TS-I 領域の拡大比較および (d2) CS-I 先端域の拡大比較。いずれも薄色・破線の $T = 279.50\,\mathrm{K}$（TS-I が水側と流体側を橋渡しし、CS-I + TS-I 帯で接続される状態）と、濃色・実線の $T = 280.95\,\mathrm{K}$（$Q_1$ と $Q_2$ の中間温度で CS-I と TS-I が $L_w + F$ ギャップにより分断された状態）を重ねて示す。}
+  \label{fig:fig2}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{$\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合系における主要な不変点および境界状態の数値。}
+  \label{tab:invariants}
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    状態・不変点 & 圧力 $P$ [bar] & 温度 $T$ [K] & 主な座標・組成・数値 \\
+    \midrule
+    5 相五重点（$W+\CSI+\TSI+\CSII+F$） & 25.99 & 279.39 & 水側および流体側 4 相境界の交点 \\
+    3 結晶三重共存点（内部） & 100 & 273.15 & $f_1 = 1.408\,\mathrm{MPa},\; f_2 = 0.143\,\mathrm{MPa},\; \Phi = -0.0802\,\mathrm{kJ/mol}$ \\
+    \quad 同三角形頂点 CS-I / TS-I / CS-II & 100 & 273.15 & $(z_2, r) = (0.176, 0.133)$ / $(0.383, 0.125)$ / $(0.724, 0.080)$ \\
+    \quad 同 $(r_1, r_2)$ 頂点 CS-I / TS-I / CS-II & 100 & 273.15 & $(0.110, 0.023)$ / $(0.077, 0.048)$ / $(0.022, 0.058)$ \\
+    水側 4 相点 $T_{w,\mathrm{hi}} / T_{w,\mathrm{lo}}$ & 100 & 277.37 / 243.94 & 高温分枝は液相水領域、低温分枝は氷 $I_h$ 領域 \\
+    水側 4 相点 $T_{w,\mathrm{hi}} / T_{w,\mathrm{lo}}$ & 200 & 274.59 / 255.06 & 高温分枝は液相水領域、低温分枝は氷 $I_h$ 領域 \\
+    水側 4 相アーチ頂点（$T_{\mathrm{ice}}$ 上） & 338.16 & 270.67 & 高温分枝と低温分枝が合流して閉鎖 \\
+    純 $\mathrm{CH_3CF_3}$ CS-II $\to$ TS-I（$273.15\,\mathrm{K}$） & 212.21 & 273.15 & 等温加圧時の転移圧（参考文献\citep{matsumoto2026d}と整合） \\
+    純 $\mathrm{CH_3CF_3}$ CS-II $\to$ TS-I（分解曲線上） & 309.26 & 約 283.3 & 高温の三相分解曲線上では高圧側へ移動 \\
+    20 bar VLE クリース CS-I+TS-I+V+L & 20 & 265.52 & $y_{2,V} = 0.113,\; y_{2,L} = 0.316,\; (f_1, f_2) = (1.510, 0.148)\,\mathrm{MPa}$ \\
+    20 bar VLE クリース TS-I+CS-II+V+L & 20 & 271.36 & $y_{2,V} = 0.179,\; y_{2,L} = 0.433,\; (f_1, f_2) = (1.417, 0.238)\,\mathrm{MPa}$ \\
+    純 $\mathrm{CH_3CF_3}$ CS-II $\leftrightarrow$ TS-I 転移 & 100 & 261.49 & 氷 $I_h$ 領域（低温側で TS-I が最安定） \\
+    HS-I 最小準安定マージン & 300 & 283.00 & $\Phi^{\HSI} - \min_3 \Phi = +0.151\,\mathrm{kJ/mol}$（$y_2 = 1.0$） \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+図~\ref{fig:fig2}(a)は $P = 100\,\mathrm{bar}$ の三相分解曲線であり、$Q_1$（$y_2 = 0.320, T = 280.86\,\mathrm{K}$）から $Q_2$（$y_2 = 0.408, T = 281.06\,\mathrm{K}$）にかけて TS-I が共晶谷の底部を形成する。$T = 273.15\,\mathrm{K}$ は水側 4 相温度 $T_{\mathrm{4ph}} = 277.37\,\mathrm{K}$ より低温であるため、図~\ref{fig:fig2}(b)の有効フガシティー平面において CS-I、TS-I、および CS-II の 3 領域が内部の三重共存点（$f_1 = 1.408\,\mathrm{MPa}, f_2 = 0.143\,\mathrm{MPa}$）で会合する。TS-I の単相領域は、この三重共存点から流体境界 $\mathcal{C}_F$ に向かって広がる楔形を成し、液相水境界 $L_w + H$ には接しない。したがって、$T = 273.15\,\mathrm{K}$ の水リッチ境界上には CS-I + CS-II 転移のみが存在する。
+
+この関係を組成平面 $(r_1, r_2)$ に写像した図~\ref{fig:fig2}(c)では、CS-I、TS-I、および CS-II の 3 つの単相領域が、3 本の 2 相共存帯（CS-I + CS-II、CS-I + TS-I、および TS-I + CS-II）と中央の黄色い CS-I + TS-I + CS-II 三重共存三角形によって接続される。図~\ref{fig:fig2}(d1)（TS-I 領域）および図~\ref{fig:fig2}(d2)（CS-I 先端域）は図~\ref{fig:fig2}(c)の各破線枠内を拡大して 2 つの温度を重ねたものであり、温度を $T_{\mathrm{4ph}} = 277.37\,\mathrm{K}$ より高い $T = 279.50\,\mathrm{K}$（薄色・破線）まで上げると TS-I 領域が水リッチ境界に到達し、CS-I + CS-II 共存帯が消失して CS-I + TS-I および TS-I + CS-II の 2 帯に分かれる。さらに共晶谷の最小温度（$280.86\,\mathrm{K}$）と $Q_2$（$281.06\,\mathrm{K}$）の中間にあたる $T = 280.95\,\mathrm{K}$（濃色・実線）では、CS-I と TS-I の間の 2 相共存帯が消失し、TS-I が孤立した島として残るとともに CS-I 先端が後退し、両領域が白い $L_w + F$ ギャップによって完全に分断される共晶ピンチオフが生じる。
+
+\subsection{\texorpdfstring{$100\,\mathrm{bar}$}{100 bar} における 3 次元非化学量論安定体積と低温純 \texorpdfstring{$\mathrm{CH_3CF_3}$}{CH3CF3} 領域}
+\label{subsec:fig3}
+
+図~\ref{fig:fig3}は、$P = 100\,\mathrm{bar}$・$T = 255$--$283.4\,\mathrm{K}$ における $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合系の 3D 安定体積および共存体積を、$(z_2, r, T)$ 座標と $(r_1, r_2, T)$ 座標の 2 視点から示す。
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_atlas_100bar_3d.pdf}
+  \caption{$P = 100\,\mathrm{bar}$ における $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合水和物の 3D 安定体積と共存体積（$T = 255$--$283.4\,\mathrm{K}$）。(a) $(z_2, r, T)$ 表示。(b) $(r_1, r_2, T)$ 表示。青は CS-I、赤は TS-I、橙は CS-II の単相等温スライス、灰色は 2 相共存帯、黄色は CS-I + TS-I + CS-II の 3 結晶三重共存プリズム（$T < 277.37\,\mathrm{K}$）、青緑の太線は氷融点 $T_{\mathrm{ice}} = 272.42\,\mathrm{K}$ の等温断面、上面の濃色太線と黒丸・黒線は三相分解リッジと 4 相タイライン（$Q_1, Q_2$）を示す。}
+  \label{fig:fig3}
+\end{figure}
+
+$T = 255$--$277.37\,\mathrm{K}$ の広い温度範囲にわたって、黄色の 3 結晶三重共存プリズムが 3 つの単相体積の中央を貫いている。$T_{\mathrm{ice}} = 272.42\,\mathrm{K}$（青緑の等温線）を境に水相が氷 $I_h$ から液相水 $L_w$ へ切り替わるため、単相および共存体積の側壁の傾きが $T_{\mathrm{ice}}$ で折れ曲がる。また、図~\ref{fig:fig3}(b)の低温領域（$T \le 261.49\,\mathrm{K}$）では、赤色の TS-I 単相スライスが純 $\mathrm{CH_3CF_3}$ 軸（$r_1 = 0$）まで到達し、$r_2 \approx 0.116$（TS-I の 14 面体と 15 面体の合計ケージ比 $20/172 = 0.1163$ に近い値）へ広がる。$100\,\mathrm{bar}$ の純 $\mathrm{CH_3CF_3}$ における $\Phi^{\TSI} - \Phi^{\CSII}$ の値は、$255.0\,\mathrm{K}$ で $-0.0298\,\mathrm{kJ/mol}$、$260.0\,\mathrm{K}$ で $-0.0069\,\mathrm{kJ/mol}$、$262.0\,\mathrm{K}$ で $+0.0024\,\mathrm{kJ/mol}$ であり、転移温度 $261.49\,\mathrm{K}$ を境に純 $\mathrm{CH_3CF_3}$ でも低温側で TS-I が最安定となる。
+
+\subsection{気液共存領域における潜伏 TS-I・VLE クリースおよび同時出現領域}
+\label{subsec:fig4}
+
+図~\ref{fig:fig4}は、ガス液化が顕著に現れる $P = 20\,\mathrm{bar}$（上段および下段右）と $P = 40\,\mathrm{bar}$（下段左・中央）の相挙動を示す。
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_vle_regimes_20bar_40bar.pdf}
+  \caption{ガス液化（VLE）が顕著な $P = 20\,\mathrm{bar}$ および $P = 40\,\mathrm{bar}$ における相図。(a) $P = 20\,\mathrm{bar}$ の三相分解曲線 $T_{\mathrm{diss}}(y_2)$（線色・記号は図~\ref{fig:fig1}と同じ）。(b) $P = 20\,\mathrm{bar}, T = 270.0\,\mathrm{K}$（氷 $I_h$ 領域）の $(f_1, f_2)$ 平面。紫の菱形は VLE ピンチ（$y_{2,V} = 0.163, y_{2,L} = 0.408$）を表す。(c) 同条件の $(r_1, r_2)$ 平面。紫の菱形は TS-I 上の VLE クリース点 $(r_1, r_2) = (0.070, 0.056)$ を示す。(d) $P = 40\,\mathrm{bar}$ の三相分解曲線。$\mathrm{CO_2}$ 側の VLE プラトー（CS-I、$281.88\,\mathrm{K}$）と共晶谷の TS-I（$280.14$--$280.20\,\mathrm{K}$）が同時出現する。(e) $P = 40\,\mathrm{bar}, T = 280.16\,\mathrm{K}$ の $(f_1, f_2)$ 平面。CS-I 上の VLE ピンチと、孤立した微小な TS-I 領域が共存する。(f) $P = 20\,\mathrm{bar}$ の 3D $(z_2, r, T)$ 図（$T = 255$--$282.1\,\mathrm{K}$）。紫の太線は VLE クリース（$H + V + L$）の軌跡、紫の菱形は 4 相頂点（$L_w + \CSII + V + L$、$282.10\,\mathrm{K}$）を表す。}
+  \label{fig:fig4}
+\end{figure}
+
+$P = 20\,\mathrm{bar}$ の三相分解曲線（図~\ref{fig:fig4}(a)）では、TS-I の準安定曲線（赤破線）は CS-I および CS-II より低温側に完全に隠れており、最安定な構造遷移は CS-I $\to$ CS-II のみである。しかし $T = 270.0\,\mathrm{K}$（氷 $I_h$ 領域）の等温断面（図~\ref{fig:fig4}(b), (c)）では、流体境界 $\mathcal{C}_F$ が VLE ピンチで内側に鋭く折れ込み、その頂点が TS-I の安定領域上に位置する。組成平面（図~\ref{fig:fig4}(c)）でも TS-I と黄色い 3 結晶三重共存三角形が現れ、VLE クリース（紫菱形）は $(r_1, r_2) = (0.070, 0.056)$（$z_2 = 0.448, r = 0.126$）の TS-I 境界上に乗る。図~\ref{fig:fig4}(f)の 3D 表示において、温度を $255\,\mathrm{K}$ から $282.10\,\mathrm{K}$ へ上げると、VLE クリース軌跡（$H + V + L$）は $265.52\,\mathrm{K}$（$y_{2,V} = 0.113, y_{2,L} = 0.316$）で CS-I から TS-I へ移り、$271.36\,\mathrm{K}$（$y_{2,V} = 0.179, y_{2,L} = 0.433$）で TS-I から CS-II へ移った後、$282.10\,\mathrm{K}$ の 4 相 VLE 頂点へ到達する。すなわち 1 本の VLE クリースが 3 つの結晶構造すべてを順に横断する。
+
+$P = 40\,\mathrm{bar}$ では（図~\ref{fig:fig4}(d)）、三相分解曲線の $\mathrm{CO_2}$ 側（$y_2 \in [0.034, 0.079]$）に CS-I の 4 相 VLE プラトー（$T = 281.88\,\mathrm{K}$）が存在し、同時に中間組成（$y_2 \in [0.328, 0.353]$）の共晶谷底部に TS-I が現れる。$T = 280.16\,\mathrm{K}$ の $(f_1, f_2)$ 断面（図~\ref{fig:fig4}(e)）では、VLE ピンチ（紫菱形）を伴う CS-I 領域、分断された微小な TS-I 領域、および CS-II 領域が同一等温面上に存在する。
+
+\subsection{ゲスト/水比変化による単相 TS-I への平衡転換}
+\label{subsec:fig5}
+
+図~\ref{fig:fig5}は、$P = 100\,\mathrm{bar}$ における構造遷移組成ギャップの温度変化と、$T = 273.15\,\mathrm{K}$ においてゲスト/水比 $r$ のみを変化させたときの平衡相分率を示す。
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_water_ratio_ts1_transition.pdf}
+  \caption{$P = 100\,\mathrm{bar}$ におけるゲスト/水比（$r$）駆動の TS-I 転換。(a1) 流体側境界（高 $r, H + F$）および (a2) 水側境界（低 $r, W + H$）の $(z_2, T)$ 相図。青は CS-I、赤は TS-I、橙は CS-II の単相領域、灰色は 2 相共存ギャップ、茶実線は $T_{\mathrm{4ph}} = 277.37\,\mathrm{K}$、青緑一点鎖線は $T_{\mathrm{ice}} = 272.42\,\mathrm{K}$、黒点線と丸印は (b)・(c) で追跡する固定組成 $z_2 = 0.42$ および $T = 273.15\,\mathrm{K}$ を示す。(b) $T = 273.15\,\mathrm{K}$ の $(z_2, r)$ 断面（色分けは図~\ref{fig:fig3}と同じ）。黒破線は $z_2 = 0.42$ の垂直経路を示す。(c) $z_2 = 0.42$ 上で全ゲスト/水比 $r$ を $0.050$ から $0.138$ まで離散的に増加させたときの各相の水モル分率の積み上げ棒グラフ（合計 1.0。薄青: 液相水 $L_w$、青: CS-I、赤: TS-I、橙: CS-II。縦破線は共存相の組み合わせが切り替わる境界を示す）。}
+  \label{fig:fig5}
+\end{figure}
+
+図~\ref{fig:fig5}(a1), (a2)に示す通り、$T_{\mathrm{4ph}} = 277.37\,\mathrm{K}$ より高温側では水側境界と流体側境界の両方に TS-I 単相領域（赤）が現れ、2 つの灰色 2 相ギャップ（CS-I + TS-I および TS-I + CS-II）が並ぶ。一方、$T_{\mathrm{4ph}}$ より低温側では、流体側境界（図~\ref{fig:fig5}(a1)）が広い TS-I 単相領域を保つのに対し、水側境界（図~\ref{fig:fig5}(a2)）では TS-I が消失して単一の広い CS-I + CS-II ギャップ（灰色）のみになる。そのため点 $(z_2 = 0.42, T = 273.15\,\mathrm{K})$ は、図~\ref{fig:fig5}(a1)では赤い単相 TS-I 領域の内側、図~\ref{fig:fig5}(a2)では灰色の CS-I + CS-II ギャップの内側に位置し、図~\ref{fig:fig5}(b)の黒破線に沿って水過剰側から CS-I + CS-II 帯、3 結晶三角形、TS-I + CS-II 帯を経て単相 TS-I 領域へ入る。
+
+図~\ref{fig:fig5}(c)のレバー則解析によれば、$r$ を $0.050$ から $0.138$ へ増加させる（全体の水量を減らす）と、平衡相は以下の順序で転換する。
+\begin{enumerate}
+  \item $r = 0.0500$--$0.0993$: $L_w + \CSI + \CSII$ 共存（液相水の水モル分率が直線的に減少）。
+  \item $r = 0.0993$--$0.1033$: $\CSI + \CSII$ の 2 相共存。
+  \item $r = 0.1033$--$0.1178$: $\CSI + \TSI + \CSII$ の 3 相共存（TS-I が急増し、CS-I が消失）。
+  \item $r = 0.1178$--$0.1253$: $\TSI + \CSII$ の 2 相共存。
+  \item $r \ge 0.1253$: 水モル分率 $1.000$ の単相 TS-I。
+\end{enumerate}
+
+\subsection{HS-I 競合相の準安定性確認}
+\label{subsec:hs1}
+
+$P = 15, 20, 30, 40, 50, 100, 150, 200, 300, 350\,\mathrm{bar}$、$T = 250, 260, 270, 273.15, 280, 283\,\mathrm{K}$、および $y_2 \in [0, 1]$ の全評価点において、HS-I は CS-I、TS-I、CS-II の最安定相に対して常に不安定であった。最小の準安定マージン $\Phi^{\HSI} - \min_{S \in \{\CSI, \TSI, \CSII\}} \Phi^S$ は $+0.1510\,\mathrm{kJ/mol}$（$P = 300\,\mathrm{bar}, T = 283.0\,\mathrm{K}, y_2 = 1.0$）であり、$P = 100\,\mathrm{bar}, T = 273.15\,\mathrm{K}$ の 3 結晶三重共存点では $+0.1864\,\mathrm{kJ/mol}$ であった。
+
+%======================================================================
+\section{考察}
+\label{sec:discussion}
+%======================================================================
+
+\subsection{ガス液化が共晶谷と 5 相五重点を生み出す熱力学的機構}
+
+先行研究\citep{matsumoto2026b}で示されたように、理想気体 vdWP 理論ではグランドポテンシャルの凸性から構造転移の序列とピーク数が強く制約される。今回の $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 系で $P \ge 40\,\mathrm{bar}$ の理想気体近似が単調な CS-I $\to$ TS-I 序列を与えた理由は、高圧で $\mathrm{CH_3CF_3}$ のフガシティーが際限なく増加すると、より小さなモル体積と高い 14・15 面体占有率をもつ TS-I が CS-II より常に有利になるためである。一方、実在流体では $\mathrm{CH_3CF_3}$ の蒸気圧と液相の低い圧縮性によって高 $y_2$ 側のフガシティー増加が抑えられるため、純 $\mathrm{CH_3CF_3}$ の $T_{\mathrm{diss}}(1)$ が約 $283.4\,\mathrm{K}$ でほぼ一定に保たれ、CS-II が最安定構造として残る。その結果、両端を CS-I と CS-II に挟まれた中間組成領域に、TS-I を底部とする共晶谷型の CS-I $\to$ TS-I $\to$ CS-II リッジが形成される。
+
+また、$25.99\,\mathrm{bar}$・$279.39\,\mathrm{K}$ の 5 相五重点（$W + \CSI + \TSI + \CSII + F$）は、三相分解曲線上に TS-I が出現するための厳密な圧力下限を与える。これより低圧（例: $20\,\mathrm{bar}$）では、3 結晶三重共存点は安定領域の内部に留まりつつも流体境界が水側へ後退するため、TS-I は常に三相分解曲線より低温・高フガシティー側に潜伏する。これは 2 構造（CS-I/CS-II）系には存在しない 3 構造系特有のトポロジー境界である。
+
+\subsection{3 結晶三重共存プリズムの再入的閉鎖とモル体積差の役割}
+
+図~\ref{fig:fig1}(h)に現れた高圧・氷 $I_h$ 領域内の低温側 4 相境界 $T_{w,\mathrm{lo}}$（$100\,\mathrm{bar}$ で $243.94\,\mathrm{K}$、$200\,\mathrm{bar}$ で $255.06\,\mathrm{K}$）は、3 構造間の空骨格モル体積の序列 $V_m^{\CSII} (23.040) > V_m^{\TSI} (22.789) > V_m^{\CSI} (22.723\,\mathrm{cm^3/mol})$ によって説明できる。圧力が上がると、体積が最も大きい CS-II が相対的に不安定化する一方で CS-I と TS-I は相対的に安定化するため、3 結晶三重共存点の位置が変化し、氷 $I_h$ 領域の低温側で $\Phi^* = 0$ の根が再び出現する。最終的に、高温分枝と低温分枝は $T_{\mathrm{ice}}$ 上の頂点（$P = 338.16\,\mathrm{bar}, T = 270.67\,\mathrm{K}$）で合流し、$338.16\,\mathrm{bar}$ を超える高圧では CS-II が 3 結晶三重共存の窓を完全に閉じる。すなわち 3 結晶三重共存領域は、温度・圧力空間において閉じたアーチ状の安定領域を形成する。
+
+同様に、$100\,\mathrm{bar}$・$T \le 261.49\,\mathrm{K}$ で純 $\mathrm{CH_3CF_3}$ においても TS-I が CS-II より安定となる現象も、低圧の液相領域では隠れていた高密度多形（TS-I）が、低温・高圧条件で空骨格体積差と \code{8j} 14 面体への選択的包接によって有利になる結果と解釈できる。
+
+\subsection{密閉高圧セル実験への含意}
+
+本研究の 2D/3D 相図は、高圧その場粉末 X 線回折などで TS-I を探索する際の実験設計に対して 2 つの具体的な示唆を与える。第 1 に、$20\,\mathrm{bar}$ のように三相分解曲線上に TS-I が一切現れない圧力であっても、$265.5$--$271.4\,\mathrm{K}$ の氷 $I_h$ 共存域かつ VLE クリース付近（液化ゲストが共存する高化学ポテンシャル条件）では、内部の非化学量論領域に TS-I が安定に存在する。したがって、水過剰・気相のみの三相分解条件だけを追うと TS-I を見落とす可能性がある。
+
+第 2 に、$100\,\mathrm{bar}$・$273.15\,\mathrm{K}$ のような液相水領域では、水和物のゲスト組成 $z_2 = 0.42$ に対して水を過剰に仕込むと CS-I と CS-II の混合物（図~\ref{fig:fig5}(c)の $r < 0.099$）しか生成しない。しかし水量を減らしてゲスト/水比を $r \ge 0.1253$ まで上げると、平衡状態は 100\% 単相の TS-I に転換する。この挙動は、先行研究\citep{matsumoto2026}で報告された $\mathrm{CH_4} + \mathrm{C_2H_6}$ 系の水比駆動転移の 3 構造版であり、密閉セルにおける水/ゲスト仕込み比の制御が TS-I 単相合成の有効な操作変数になり得ることを示している。
+
+\subsection{本モデルの限界と適用範囲}
+
+本研究の予測には以下の物理的・数値的限界がある。第 1 に、$\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 系における TS-I の存在は、現時点で粉末 X 線回折などの実験によって直接確認されていない。第 2 に、ケージ配置自由エネルギーの算出には剛体 TIP4P/Ice 格子を用いており、式~\eqref{eq:mue}では空骨格モル体積 $V_m^S$ を圧力・温度に依存しない定数としているため、ゲスト誘起の格子膨張や多形間の圧縮率差は考慮されていない。ただし純 HFC-134a（$\mathrm{CH_2FCF_3}$）の高圧相転移（$65\,\mathrm{MPa}$）\citep{katsuta2013}に関する先行検証\citep{matsumoto2026d}から、剛体格子モデルは転移圧をやや高めに評価する傾向があるものの、定性的な構造序列は保たれることが示唆されている。第 3 に、PR-EOS では二成分相互作用パラメータを基準値 $k_{ij} = 0$ としたため、VLE 共存ドームの正確な位置や 5 相五重点（$25.99\,\mathrm{bar}$）は実測 VLE に基づく $k_{ij}$ の調整でわずかに移動する可能性がある。第 4 に、水相へのゲスト溶解（特に $\mathrm{CO_2}$ 溶解による水活量 $a_w$ の低下）を無視している。第 5 に、図中の流体モル分率 $y_2$ は平衡流体相の組成であり、密閉セル全体の仕込み組成とは一般に異なる。これらの定量的な感度評価、特に非ゼロの $k_{ij}$ および $a_w < 1$ に対する 5 相五重点と TS-I 安定窓のシフトは、今後の重要な検証課題である。
+
+%======================================================================
+\section{結論}
+\label{sec:conclusion}
+%======================================================================
+
+本研究では、先行研究\citep{matsumoto2026d}で抽出された $\mathrm{CO_2} + \mathrm{CH_3CF_3}$ 混合系に対して、9 ケージ Wyckoff 分離 vdWP グランドポテンシャル定式化と狭幅レンズ対応の PR-EOS + VLE 計算を適用し、CS-I / TS-I / CS-II の 3 構造競合を含む非化学量論 2D/3D 相図を構築した。その結果、2 構造系では現れなかった複数の幾何学的特徴（共晶谷型の 3 構造リッジ、内部 3 結晶三重共存プリズムと氷 $I_h$ 領域での再入的閉鎖、$25.99\,\mathrm{bar}$・$279.39\,\mathrm{K}$ の 5 相五重点、3 つの結晶構造を横断する $20\,\mathrm{bar}$ の VLE クリース、および水/ゲスト比制御による純単相 TS-I への転換）が統一的に明らかになった。また、剛体格子・一定 $V_m^S$・$k_{ij} = 0$・$a_w = 1$ という仮定の下での適用範囲を明確にするとともに、$k_{ij}$ および $a_w$ の感度解析、他の候補混合系（$\mathrm{CH_3CF_3} + \mathrm{C_2H_6}$ および $\mathrm{CF_3Cl} + \mathrm{C_2H_6}$）\citep{matsumoto2026d}への横展開、ならびに柔軟な格子モデルを用いた分子動力学検証と高圧その場回折実験への接続が次の課題として整理された。
+
+%======================================================================
+\section*{データ・コードおよび Agent-Native Research Artifact の公開}
+%======================================================================
+
+本論文の計算コード、検証テスト、抽出データ、機械可読な主張仕様（\code{claims.yaml}）、探索・失敗記録（\code{EXPLORATION.md}）、および全 5 図の生成スクリプト（\code{generate\_figures.py}）は、MIT / CC-BY-4.0 デュアルライセンスの \textbf{Agent-Native Research Artifact} として本リポジトリ（\url{https://github.com/vitroid/M2026N}、本版固有の Software Heritage 識別子は初回 push および annotated tag 付与後に登録予定）に格納されている。上流 9 ケージ自由エネルギーデータ（\code{M2026D} v1.0）および計算ライブラリ \code{vdwp}（tag \code{M2026D}）は Software Heritage に恒久保存されている：
+\begin{itemize}
+  \item 上流データ \code{M2026D} v1.0:\\
+    {\footnotesize\href{https://archive.softwareheritage.org/swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f}{\nolinkurl{swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f}}}
+  \item 計算ライブラリ \code{vdwp}（tag \code{M2026D}）:\\
+    {\footnotesize\href{https://archive.softwareheritage.org/swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436}{\nolinkurl{swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436}}}
+\end{itemize}
+自動検証テストおよび図の再生成は \code{uv run python -m unittest discover -s tests -v} および \code{uv run python generate\_figures.py} で実行できる。
+
+%======================================================================
+\section*{謝辞および生成 AI 使用の開示}
+%======================================================================
+
+本研究は、JSPS 科研費（Grant No.~24K22187）、JSPS 地域中核・特色ある研究大学強化促進事業（J-PEAKS、Grant No.~JPJS00420230010）、および自然科学研究機構 計算科学研究センターによる計算資源の提供（課題番号 26-IMS-C031）の支援を受けて行われた。クラスレート水和物の熱力学および相図に関する有益な議論に対し、田中秀樹氏に感謝する。本研究および本論文の作成にあたり、著者はコード実装、検証および作図スクリプト作成、文献照合、ならびに草稿執筆において生成 AI アシスタント（Google Gemini）と協働した。物理的定式化と課題設定は著者が主導し、すべての数式、数値結果、図表、および引用文献を著者が確認・検証したうえで、本稿の科学的内容に対する全責任を負う。
+
+\bibliographystyle{aipnum4-2}
+\bibliography{references}
+
+\end{document}

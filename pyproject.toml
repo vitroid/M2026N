@@ -1,0 +1,19 @@
+[project]
+name = "ts1"
+version = "0.1.0"
+description = "Grand-potential 2D/3D phase-diagram study of binary CO2 + CH3CF3 (CS-I / TS-I / CS-II) clathrate hydrates with Peng-Robinson EOS + VLE liquefaction"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT AND CC-BY-4.0" }
+authors = [
+    { name = "Masakazu Matsumoto", email = "vitroid@gmail.com" },
+]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "vdwp",
+]
+
+[tool.uv.sources]
+vdwp = { path = "../vdwp", editable = true }
