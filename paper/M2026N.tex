@@ -17,6 +17,10 @@
 \usepackage{doi}
 
 \graphicspath{{../figures/}}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
 
 \newcommand{\kB}{k_{\mathrm{B}}}
 \newcommand{\code}[1]{\texttt{#1}}
@@ -181,7 +185,7 @@ Scheme~1 summarizes the dependency flow connecting inputs, $(T, P)$ reference qu
 
 For isothermal slices, we discretized polar angles $\theta = \arctan(f_2/f_1)$ and refined neighborhoods near the water ($W + H$) and fluid ($H + F$) transitions, pinch-off angles, the interior three-hydrate triple point, and the VLE pinch. We solved for the triple point in $(\ln f_1, \ln f_2)$ space from multiple starting points to residuals below $10^{-9}\,\mathrm{kJ/mol}$. Each pairwise coexistence curve was traced by chord-orthogonal continuation from its endpoint vertices (water boundary, fluid boundary, and interior triple point), retaining only segments stable against the third polymorph. Mapping through Eq.~\eqref{eq:comp} transforms the zero-dimensional triple point in $(f_1, f_2)$ space into a 2D tie-triangle in $(r_1, r_2)$ space, one-dimensional coexistence curves into 2D tie-line bands, and single-phase regions into 2D polygons. Table~\ref{tab:calc_modes} lists the inputs, equilibrium conditions, and outputs for all four calculation modes.
 
-\begin{table}[ht]
+\begin{table}[htbp]
   \centering
   \caption{Inputs, equilibrium conditions solved, and outputs for the four phase-diagram calculation modes.}
   \label{tab:calc_modes}
@@ -211,14 +215,14 @@ For isothermal slices, we discretized polar angles $\theta = \arctan(f_2/f_1)$ a
 
 Figure~\ref{fig:fig1} compares three-phase dissociation curves $T_{\mathrm{diss}}(y_2)$ of binary $\mathrm{CHF_3} + \mathrm{CH_3CF_3}$ mixtures between PR-EOS + VLE (solid lines) and the ideal-gas approximation (dotted black lines) at $P = 5, 10, 15, 20, 50, 200$, and $350\,\mathrm{bar}$ [Figs.~\ref{fig:fig1}(a)--(g)], together with the $P$--$T$ topology map [Fig.~\ref{fig:fig1}(h)]. Table~\ref{tab:pressure_scan} summarizes the key values across pressure, including $P = 35, 100$, and $300\,\mathrm{bar}$.
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{fig1_pressure_and_liquefaction.pdf}
   \caption{Comparison of gas-liquefaction (PR-EOS + VLE) and ideal-gas dissociation ridges for $\mathrm{CHF_3} + \mathrm{CH_3CF_3}$ mixtures ($P = 5, 10, 15, 20, 50, 200$, and $350\,\mathrm{bar}$), alongside the $P$--$T$ topology map. Panels~(a)--(g) plot three-phase dissociation temperature $T_{\mathrm{diss}}$ [K] against fluid-phase $\mathrm{CH_3CF_3}$ mole fraction $y_2$: blue, red, and orange solid curves indicate stable CS-I, TS-I, and CS-II; matching dashed curves denote metastable extensions; dotted black curves show ideal-gas predictions; black circles mark four-phase invariant points ($W + H_\alpha + H_\beta + F$); thick purple segments with diamonds mark four-phase VLE plateaus ($W + H + V + L$). Panel~(h) shows the logarithmic pressure ($3$--$450\,\mathrm{bar}$) versus temperature topology map: dashed blue and orange lines denote $P_{\mathrm{sat}}(\mathrm{CHF_3})$ and $P_{\mathrm{sat}}(\mathrm{CH_3CF_3})$; the teal dash-dot line is $T_{\mathrm{ice}}(P)$; the dark-gray solid curve is the maximum dissociation temperature; the dark-red dashed curve is the upper TS-I stability limit; the solid red curve is the stable $W + \CSI + \TSI + \CSII$ boundary closing on $T_{\mathrm{ice}}$ at its apex ($271.9\,\mathrm{K}, 165\,\mathrm{bar}$); the solid green curve is the stable $\CSI + \TSI + \CSII + F$ boundary; the yellow star marks the five-phase quintuple point ($276.2\,\mathrm{K}, 5.2\,\mathrm{bar}$). Background shading identifies the isothermal composition-diagram topology at each $(T, P)$: yellow contains the three-hydrate tie-triangle, pale pink has TS-I bridging water and fluid boundaries without a tie-triangle, white lacks TS-I (CS-I/CS-II only), and gray lies above the maximum dissociation temperature ($W + F$ only).}
   \label{fig:fig1}
 \end{figure}
 
-\begin{table}[ht]
+\begin{table}[htbp]
   \centering
   \caption{Summary of three-phase dissociation ridges $T_{\mathrm{diss}}(y_2)$ for binary $\mathrm{CHF_3} + \mathrm{CH_3CF_3}$ mixtures across pressure.}
   \label{tab:pressure_scan}
@@ -253,14 +257,14 @@ In the $P$--$T$ topology map [Fig.~\ref{fig:fig1}(h)], the stable water-side fou
 
 Figure~\ref{fig:fig2} presents the 2D phase-behavior overview at $P = 50\,\mathrm{bar}$ ($5.0\,\mathrm{MPa}$), where $T_{\mathrm{ice}} = 272.79\,\mathrm{K}$ and the upper and lower water-side four-phase boundaries lie at $T_{\mathrm{4ph,hi}} = 275.00\,\mathrm{K}$ and $T_{\mathrm{4ph,lo}} = 256.88\,\mathrm{K}$. Key invariant coordinates are compiled in Table~\ref{tab:invariants}.
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{fig2_atlas_50bar_2d.pdf}
   \caption{Two-dimensional phase overview of binary $\mathrm{CHF_3} + \mathrm{CH_3CF_3}$ hydrates at $P = 50\,\mathrm{bar}$ (PR-EOS + nine-cage Wyckoff model). (a) Three-phase dissociation curve $T_{\mathrm{diss}}(y_2)$: blue, red, and orange curves indicate stable CS-I, TS-I, and CS-II (dashed for metastable branches); black dots mark $Q_1$ and $Q_2$; brown dashed and teal dash-dot lines indicate $T_{\mathrm{4ph,hi}} = 275.00\,\mathrm{K}$ and $T_{\mathrm{ice}} = 272.79\,\mathrm{K}$. (b) Stability domains in effective fugacity space $(f_1, f_2)$ [MPa] at $T = 273.15\,\mathrm{K}$, with fluid curve $\mathcal{C}_F$ (solid black), liquid-water boundary $L_w + H$ (dashed green), pairwise boundaries (dashed black), and the interior three-hydrate triple point (yellow star). (c) Composition slice $(r_1, r_2)$ at $T = 273.15\,\mathrm{K}$, showing two-phase bands with tie-lines (gray), the $\CSI + \TSI + \CSII$ tie-triangle (yellow), stoichiometric lines (CS-I: $8/46$, CS-II: $24/136$, CS-II large-cage limit: $8/136$), and zoom boxes for (d1) ($r_1 \in [0.043, 0.072],\; r_2 \in [0.045, 0.073]$) and (d2) ($r_1 \in [-0.0002, 0.0034],\; r_2 \in [0.0578, 0.0591]$). (d1) Zoom on TS-I and (d2) zoom on CS-II, overlaying $T = 282.00\,\mathrm{K}$ (dashed, below $Q_2 = 282.50\,\mathrm{K}$) and $T = 283.00\,\mathrm{K}$ (solid, above $Q_2$, where the TS-I + CS-II band has vanished into an $L_w + F$ gap).}
   \label{fig:fig2}
 \end{figure}
 
-\begin{table}[ht]
+\begin{table}[htbp]
   \centering
   \caption{Key invariant points and boundary states for binary $\mathrm{CHF_3} + \mathrm{CH_3CF_3}$ mixtures.}
   \label{tab:invariants}
@@ -292,7 +296,7 @@ Figures~\ref{fig:fig2}(d1) and~(d2) compare $T = 282.00\,\mathrm{K}$ (below $Q_2
 
 Figure~\ref{fig:fig3} stacks isothermal composition slices across $T = 254.0$--$292.5\,\mathrm{K}$ at $P = 50\,\mathrm{bar}$ into dual 3D representations: $(z_2, r, T)$ [Fig.~\ref{fig:fig3}(a)] and $(r_1, r_2, T)$ [Fig.~\ref{fig:fig3}(b)]. Because both water-side four-phase temperatures lie inside this accessible temperature window ($T_{\mathrm{4ph,lo}} = 256.88\,\mathrm{K}$ and $T_{\mathrm{4ph,hi}} = 275.00\,\mathrm{K}$), the entire closed yellow $\CSI + \TSI + \CSII$ prism is visible inside a single isobaric diagram, straddling the teal ice-melting contour ($T_{\mathrm{ice}} = 272.79\,\mathrm{K}$). Below $255.13\,\mathrm{K}$ on the pure-$\mathrm{CH_3CF_3}$ face ($r_1 = 0$), TS-I replaces CS-II and flares out along the $r_2$ axis [Fig.~\ref{fig:fig3}(b)]. Above $T_{\mathrm{4ph,hi}} = 275.00\,\mathrm{K}$, the prism closes and splits into separate CS-I + TS-I and TS-I + CS-II bands ascending to the four-phase tie-lines at $Q_1$ and $Q_2$.
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{fig3_atlas_50bar_3d.pdf}
   \caption{Three-dimensional stability and coexistence volumes of binary $\mathrm{CHF_3} + \mathrm{CH_3CF_3}$ hydrates at $P = 50\,\mathrm{bar}$ ($T = 254.0$--$292.5\,\mathrm{K}$). (a) $(z_2, r, T)$ view. (b) $(r_1, r_2, T)$ view. Blue, red, and orange slices show single-phase CS-I, TS-I, and CS-II; gray ribbons show two-phase bands; yellow marks the entire closed $\CSI + \TSI + \CSII$ prism ($256.88$--$275.00\,\mathrm{K}$); the thick teal contour marks $T_{\mathrm{ice}} = 272.79\,\mathrm{K}$; top bold curves and dots indicate the dissociation ridge and four-phase tie-lines ($Q_1, Q_2$).}
@@ -304,7 +308,7 @@ Figure~\ref{fig:fig3} stacks isothermal composition slices across $T = 254.0$--$
 
 Figure~\ref{fig:fig4} highlights the low-pressure VLE regimes at $P = 10\,\mathrm{bar}$ ($1.0\,\mathrm{MPa}$) and $P = 15\,\mathrm{bar}$ ($1.5\,\mathrm{MPa}$), where all three hydrate structures intersect the vapor--liquid equilibrium boundary.
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{fig4_vle_regimes_10bar_15bar.pdf}
   \caption{Phase behavior in the low-pressure VLE regimes at $P = 10\,\mathrm{bar}$ and $P = 15\,\mathrm{bar}$. (a) Dissociation curve $T_{\mathrm{diss}}(y_2)$ at $10\,\mathrm{bar}$, showing the CS-II VLE plateau ($282.95\,\mathrm{K}$) alongside the TS-I eutectic valley. (b) Effective-fugacity slice $(f_1, f_2)$ at $10\,\mathrm{bar}$ and $273.15\,\mathrm{K}$; the purple diamond marks the VLE pinch on TS-I ($y_{2,V} = 0.522, y_{2,L} = 0.762$). (c) Corresponding $(r_1, r_2)$ slice; the purple diamond marks the VLE crease point on TS-I at $(r_1, r_2) = (0.0539, 0.0630)$ coexisting with the three-hydrate tie-triangle. (d) Dissociation curve at $15\,\mathrm{bar}$, showing the direct four-phase $W + \TSI + V + L$ VLE plateau ($283.46\,\mathrm{K}, y_2 \in [0.448, 0.678]$). (e) Effective-fugacity slice at $15\,\mathrm{bar}$ and $283.00\,\mathrm{K}$, showing the VLE pinch on TS-I just below the plateau. (f) Three-dimensional $(z_2, r, T)$ view at $10\,\mathrm{bar}$ ($T = 255.0$--$283.0\,\mathrm{K}$); the thick purple curve tracks the VLE crease ($H + V + L$) traversing CS-I, TS-I, and CS-II sequentially up to the four-phase summit ($282.95\,\mathrm{K}$).}
@@ -320,7 +324,7 @@ At $P = 15\,\mathrm{bar}$ [Fig.~\ref{fig:fig4}(d)], the VLE coexistence span mov
 
 Figure~\ref{fig:fig5} demonstrates how changing only the guest-to-water molar ratio $r$ at fixed temperature, pressure, and guest composition converts a two-structure mixture into pure single-phase TS-I at $P = 50\,\mathrm{bar}$.
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{fig5_water_ratio_ts1_transition.pdf}
   \caption{Guest-to-water-ratio ($r$)-driven conversion into single-phase TS-I at $P = 50\,\mathrm{bar}$. (a1) Fluid-rich limit (high $r$, $H + F$) and (a2) water-rich limit (low $r$, $W + H$) in the $(z_2, T)$ plane ($255.0$--$282.2\,\mathrm{K}$): blue, red, and orange denote single-phase CS-I, TS-I, and CS-II; gray marks two-phase coexistence gaps; solid brown and teal dash-dot lines indicate $T_{\mathrm{4ph,hi}} = 275.00\,\mathrm{K}$, $T_{\mathrm{4ph,lo}} = 256.88\,\mathrm{K}$, and $T_{\mathrm{ice}} = 272.79\,\mathrm{K}$; dotted lines and circles mark $(z_2 = 0.50, T = 273.15\,\mathrm{K})$. (b) Isothermal $(z_2, r)$ slice at $273.15\,\mathrm{K}$; the dashed line traces $z_2 = 0.50$. (c) Discrete stacked vertical bar chart of equilibrium water-mole fractions (summing to $1.0$) as $r$ increases from $0.050$ to $0.130$ (step $0.004$) at $z_2 = 0.50$ (light blue: liquid water $L_w$; blue: CS-I; red: TS-I; orange: CS-II); vertical dashed lines mark phase-assemblage boundaries.}
@@ -343,7 +347,7 @@ Across all tested states ($P = 5$, 10, 15, 20, 35, 50, 100, 150, 200, 300, and $
 
 To justify choosing $\mathrm{CHF_3}$ over alternative CS-I-forming partners, Table~\ref{tab:partner_cmp} compares four binary mixtures paired with $\mathrm{CH_3CF_3}$ using the exact same high-precision nine-cage dataset and solver.
 
-\begin{table}[ht]
+\begin{table}[htbp]
   \centering
   \caption{Comparison of four binary mixtures ($\text{Partner} + \mathrm{CH_3CF_3}$) for experimental observation of three-structure coexistence (all thermodynamic points computed with the same OPLS\_base nine-cage dataset and PR-EOS + VLE; robustness metrics from M2026D~\citep{matsumoto2026d}).}
   \label{tab:partner_cmp}
