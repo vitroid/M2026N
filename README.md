@@ -1,5 +1,6 @@
 # M2026N: Three-Structure Coexistence and Gas-Liquefaction Effects in Binary $\mathrm{CHF_3} + \mathrm{CH_3CF_3}$ Clathrate Hydrates
 
+[![SWH v2.0](https://archive.softwareheritage.org/badge/swh:1:rel:40ee4a7946fd3866ba2f0f2494240ec3ec8652fe/)](https://archive.softwareheritage.org/swh:1:rel:40ee4a7946fd3866ba2f0f2494240ec3ec8652fe;origin=https://github.com/vitroid/M2026N;visit=swh:1:snp:e70d5893b0cc614d98535f5aff3248e952e0c4bb)
 [![SWH v1.0 baseline](https://archive.softwareheritage.org/badge/swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965/)](https://archive.softwareheritage.org/swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965;origin=https://github.com/vitroid/M2026N;visit=swh:1:snp:825404a0d437a509e213a176ca9feacf8e40ab4e)
 *Upstream data & library archives:*
 [![M2026D SWH](https://archive.softwareheritage.org/badge/swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f/)](https://archive.softwareheritage.org/swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f)
@@ -8,7 +9,7 @@
 > Grand-potential 2D/3D phase diagrams for the optimal low-pressure three-structure (`CS-I / TS-I / CS-II`) binary $\mathrm{CHF_3} + \mathrm{CH_3CF_3}$ (HFC-23 + HFC-143a) clathrate hydrate system, benchmarked against $\mathrm{C_2H_6}$, $\mathrm{N_2O}$, and $\mathrm{CO_2}$ pairs using high-precision 9-cage Wyckoff data from `M2026D` and narrow-lens Peng–Robinson EOS + binary VLE gas liquefaction effects.
 
 - **Authors**: Masakazu Matsumoto (2026)
-- **Artifact Status**: `v2.0.0` (`CHF3 + CH3CF3` revision on `main`); prior `v1.0` (`CO2 + CH3CF3` baseline) permanently archived on Software Heritage (`swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965`)
+- **Artifact Status**: `v2.0` (`CHF3 + CH3CF3`) permanently archived on Software Heritage (`swh:1:rel:40ee4a7946fd3866ba2f0f2494240ec3ec8652fe`); prior `v1.0` (`CO2 + CH3CF3` baseline: `swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965`)
 - **Machine-Readable Index (for AI / Search Agents)**: [`llms.txt`](llms.txt) · [`AGENTS.md`](AGENTS.md) · [`claims.yaml`](claims.yaml)
 
 ## At a Glance

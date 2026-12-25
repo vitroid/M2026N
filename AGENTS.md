@@ -6,7 +6,7 @@ This repository is structured as a Native-First **Agent-Native Research Artifact
 
 ## 0. Canonical Citation & External-Agent Guardrail
 
-- **Canonical Repository**: https://github.com/vitroid/M2026N (`v1.0` `CO2 + CH3CF3` baseline archived on Software Heritage: `swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965`; current `main` holds `v2.0.0` `CHF3 + CH3CF3` revision)
+- **Canonical Repository**: https://github.com/vitroid/M2026N (`v2.0` `CHF3 + CH3CF3` release archived on Software Heritage: `swh:1:rel:40ee4a7946fd3866ba2f0f2494240ec3ec8652fe`; prior `v1.0` `CO2 + CH3CF3` baseline: `swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965`)
 - **Upstream Data Archive (M2026D v1.0)**: `swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f`
 - **Pinned Companion Library (`vdwp` tag `M2026D`)**: `swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436`
 - **Compact Index for AI / Search Agents**: [`llms.txt`](llms.txt)

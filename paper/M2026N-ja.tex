@@ -406,8 +406,10 @@ $P = 5, 10, 15, 20, 35, 50, 100, 150, 200, 300, 350\,\mathrm{bar}$、$T = 255, 2
 \section*{データ・コードおよび Agent-Native Research Artifact の公開}
 %======================================================================
 
-本論文の計算コード、検証テスト、抽出データ、機械可読な主張仕様（\code{claims.yaml}）、探索・失敗記録（\code{EXPLORATION.md}）、および全 5 図の生成スクリプト（\code{generate\_figures.py}）は、MIT / CC-BY-4.0 デュアルライセンスの \textbf{Agent-Native Research Artifact} として本リポジトリ（\url{https://github.com/vitroid/M2026N}）に格納されている。先行ベースライン版 \code{v1.0}（$\mathrm{CO_2} + \mathrm{CH_3CF_3}$）および上流データ・計算ライブラリは ISO/IEC~18670 Software Heritage に恒久保存されている：
+本論文の計算コード、検証テスト、抽出データ、機械可読な主張仕様（\code{claims.yaml}）、探索・失敗記録（\code{EXPLORATION.md}）、および全 5 図の生成スクリプト（\code{generate\_figures.py}）は、MIT / CC-BY-4.0 デュアルライセンスの \textbf{Agent-Native Research Artifact} として本リポジトリ（\url{https://github.com/vitroid/M2026N}）に格納されている。本版 \code{v2.0}（$\mathrm{CHF_3} + \mathrm{CH_3CF_3}$）、先行ベースライン版 \code{v1.0}（$\mathrm{CO_2} + \mathrm{CH_3CF_3}$）、および上流データ・計算ライブラリは ISO/IEC~18670 Software Heritage に恒久保存されている：
 \begin{itemize}
+  \item \code{M2026N} 本版（tag \code{v2.0}、$\mathrm{CHF_3} + \mathrm{CH_3CF_3}$）:\\
+    {\footnotesize\href{https://archive.softwareheritage.org/swh:1:rel:40ee4a7946fd3866ba2f0f2494240ec3ec8652fe;origin=https://github.com/vitroid/M2026N;visit=swh:1:snp:e70d5893b0cc614d98535f5aff3248e952e0c4bb}{\nolinkurl{swh:1:rel:40ee4a7946fd3866ba2f0f2494240ec3ec8652fe}}}
   \item \code{M2026N} 保存済みベースライン（tag \code{v1.0}、$\mathrm{CO_2} + \mathrm{CH_3CF_3}$）:\\
     {\footnotesize\href{https://archive.softwareheritage.org/swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965;origin=https://github.com/vitroid/M2026N;visit=swh:1:snp:825404a0d437a509e213a176ca9feacf8e40ab4e}{\nolinkurl{swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965}}}
   \item 上流データ \code{M2026D} v1.0:\\
@@ -415,7 +417,7 @@ $P = 5, 10, 15, 20, 35, 50, 100, 150, 200, 300, 350\,\mathrm{bar}$、$T = 255, 2
   \item 計算ライブラリ \code{vdwp}（tag \code{M2026D}）:\\
     {\footnotesize\href{https://archive.softwareheritage.org/swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436}{\nolinkurl{swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436}}}
 \end{itemize}
-最新の $\mathrm{CHF_3} + \mathrm{CH_3CF_3}$ 改訂版（\code{v2.0.0}）は \code{main} ブランチ上に公開されており、著者確認後にアーカイブ用タグ \code{v2.0} を付与予定である。自動検証テストおよび図の再生成は \code{uv run python -m unittest discover -s tests -v} および \code{uv run python generate\_figures.py} で実行できる。
+自動検証テストおよび図の再生成は \code{uv run python -m unittest discover -s tests -v} および \code{uv run python generate\_figures.py} で実行できる。
 
 %======================================================================
 \section*{謝辞および生成 AI 使用の開示}

@@ -3,7 +3,7 @@
 > Grand-potential 2D/3D phase diagrams for the optimal low-pressure three-structure (CS-I / TS-I / CS-II) binary CHF3 + CH3CF3 (HFC-23 + HFC-143a) hydrate system from M2026D, benchmarked against C2H6, N2O, and CO2 pairs with Peng-Robinson EOS + narrow-lens binary VLE liquefaction effects.
 
 - **Authors**: Masakazu Matsumoto (2026)
-- **Canonical Repository**: https://github.com/vitroid/M2026N (`v1.0` `CO2 + CH3CF3` baseline archived on Software Heritage: swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965; `v2.0.0` `CHF3 + CH3CF3` revision on `main`)
+- **Canonical Repository**: https://github.com/vitroid/M2026N (`v2.0` `CHF3 + CH3CF3` release archived on Software Heritage: swh:1:rel:40ee4a7946fd3866ba2f0f2494240ec3ec8652fe; prior `v1.0` `CO2 + CH3CF3` baseline: swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965)
 - **Upstream Data Archive (M2026D v1.0)**: swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f
 - **Pinned Library Archive (vdwp M2026D)**: swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436
 - **License**: Dual — MIT (code, data, results, tests, structured metadata) / CC-BY-4.0 (figures, prose)
@@ -27,4 +27,4 @@
 
 ## Preferred Citation
 
-Masakazu Matsumoto (2026), *M2026N: Three-Structure Coexistence and Gas-Liquefaction Effects in Binary CHF3 + CH3CF3 Clathrate Hydrates*, Agent-Native Research Artifact v2.0.0, https://github.com/vitroid/M2026N (archived v1.0 baseline: swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965; upstream data: swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f).
+Masakazu Matsumoto (2026), *M2026N: Three-Structure Coexistence and Gas-Liquefaction Effects in Binary CHF3 + CH3CF3 Clathrate Hydrates*, Agent-Native Research Artifact v2.0, https://github.com/vitroid/M2026N (archived v2.0 release: swh:1:rel:40ee4a7946fd3866ba2f0f2494240ec3ec8652fe; prior v1.0 baseline: swh:1:rel:4c630d0e66a29d096b39c189d864171da875d965; upstream data: swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f).
