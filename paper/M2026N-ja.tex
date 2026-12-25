@@ -8,7 +8,7 @@
 \usepackage{array}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{doi}
@@ -149,29 +149,36 @@ CS-I、TS-I、および CS-II の 3 結晶構造間の転移をその場実験�
   outbox/.style={box, fill=orange!10, draw=orange!60!black},
   arr/.style={-{Stealth[length=4.5pt,width=3.5pt]}, line width=0.65pt, draw=black!75}
 ]
-  \node[input, text width=4.4cm] (d1) {9 ケージ $f_{k,c}(T)$\\+ 純成分 $Q_2 / P_{\mathrm{diss}}$ 較正値};
-  \node[input, text width=4.4cm, right=0.55cm of d1] (d2) {空骨格 $\mu_e^S(P_0), V_m^S$\\および純水/氷定数};
-  \node[input, text width=4.4cm, right=0.55cm of d2] (d3) {NIST 臨界定数\\$(T_c, P_c, \omega),\; k_{ij}=0$};
+  \node[input, text width=3.4cm] (tp) {入力条件 $(T, P)$};
 
-  \node[input, text width=3.2cm, below=0.45cm of d2] (tp) {入力条件 $(T, P)$};
+  \node[input, text width=4.3cm, minimum height=1.05cm, below=0.55cm of tp] (d2) {空骨格 $\mu_e^S(P_0), V_m^S$\\および純水/氷定数};
+  \node[input, text width=4.3cm, minimum height=1.05cm, left=0.55cm of d2] (d1) {9 ケージ $f_{k,c}(T)$\\+ 純成分 $Q_2 / P_{\mathrm{diss}}$ 較正値};
+  \node[input, text width=4.3cm, minimum height=1.05cm, right=0.55cm of d2] (d3) {NIST 臨界定数\\$(T_c, P_c, \omega),\; k_{ij}=0$};
 
-  \node[stage, text width=4.4cm, below=1.45cm of d1] (s1) {Langmuir 定数 $C_{c,k}(T)$\\（温度 $T$ のみ）};
-  \node[stage, text width=4.4cm, below=1.45cm of d2] (s2) {式~\eqref{eq:mue}: $\mu_e^S(P)$\\式~\eqref{eq:muw}: $\mu_w^W(T,P)$};
-  \node[stage, text width=4.4cm, below=1.45cm of d3] (s3) {PR-EOS + 下側凸包\\$\mathcal{C}_F(T,P),\; s_F(\theta),\;$ VLE ピンチ};
+  \node[stage, text width=4.3cm, minimum height=1.05cm, below=0.55cm of d2] (s2) {式~\eqref{eq:mue}: $\mu_e^S(P)$\\式~\eqref{eq:muw}: $\mu_w^W(T,P)$};
+  \node[stage, text width=4.3cm, minimum height=1.05cm] (s1) at (d1 |- s2) {Langmuir 定数 $C_{c,k}(T)$\\（温度 $T$ のみ）};
+  \node[stage, text width=4.3cm, minimum height=1.05cm] (s3) at (d3 |- s2) {PR-EOS + 下側凸包\\$\mathcal{C}_F(T,P), s_F(\theta),$ VLE ピンチ};
 
-  \node[stage, text width=6.2cm, below=0.75cm of s2, xshift=-2.3cm] (fval) {式~\eqref{eq:dmuh}: $\Phi^S(T,P,f_1,f_2)$ の比較\\境界・2 構造共存線・三重共存点の特定};
-  \node[outbox, text width=5.6cm, right=0.7cm of fval] (map) {式~\eqref{eq:comp}: $(r_1^S, r_2^S), r^S, z_2^S$ へ写像\\単相・2 相帯・3 結晶三角形（表~\ref{tab:calc_modes}）};
+  \node[stage, text width=8.6cm, below=0.70cm of s2] (fval) {式~\eqref{eq:dmuh}: $\Phi^S(T,P,f_1,f_2)$ の比較\\境界・2 構造共存線・三重共存点の特定};
+  \node[outbox, text width=8.6cm, below=0.50cm of fval] (map) {式~\eqref{eq:comp}: $(r_1^S, r_2^S), r^S, z_2^S$ へ写像\\単相・2 相帯・3 結晶三角形（表~\ref{tab:calc_modes}）};
 
+  % Fixed inputs -> Stage 1
   \draw[arr] (d1.south) -- (s1.north);
-  \draw[arr] ([xshift=-1.95cm]d2.south) -- ([xshift=-1.95cm]s2.north);
+  \draw[arr] (d2.south) -- (s2.north);
   \draw[arr] (d3.south) -- (s3.north);
-  \draw[arr] (tp.west) -| ([xshift=0.9cm]s1.north);
-  \draw[arr] (tp.south) -- (s2.north);
-  \draw[arr] (tp.east) -| ([xshift=-0.9cm]s3.north);
-  \draw[arr] (s1.south) -- ++(0,-0.32) -| ([xshift=-1.6cm]fval.north);
-  \draw[arr] (s2.south) -- ++(0,-0.32) -| (fval.north);
-  \draw[arr] (s3.south) -- ++(0,-0.32) -| ([xshift=1.8cm]fval.north);
-  \draw[arr] (fval) -- (map);
+  % Input state (T, P) -> Stage 1 (planar, zero crossings)
+  \draw[arr] (tp.west) -| ([xshift=-0.35cm]d1.west) |- (s1.west);
+  \draw[arr] (tp.south) -- ++(0,-0.22) -| ($(d1.east)!0.5!(d2.west)$) |- (s2.west);
+  \draw[arr] (tp.east) -| ([xshift=0.35cm]d3.east) |- (s3.east);
+  % Stage 1 -> Stage 2
+  \coordinate (mid12) at ($(s2.south)!0.48!(fval.north)$);
+  \coordinate (finL) at ([xshift=-2.8cm]fval.north);
+  \coordinate (finR) at ([xshift=2.8cm]fval.north);
+  \draw[arr] (s1.south) |- (mid12 -| finL) -- (finL);
+  \draw[arr] (s2.south) -- (fval.north);
+  \draw[arr] (s3.south) |- (mid12 -| finR) -- (finR);
+  % Stage 2 -> Output
+  \draw[arr] (fval.south) -- (map.north);
 \end{tikzpicture}\\[4pt]
 {\small\textbf{図式 1.} 入力パラメータ、$(T, P)$ に依存する基準量、PR-EOS + VLE 流体境界、および式~\eqref{eq:dmuh}・\eqref{eq:comp} の評価と組成写像の流れ。}
 \end{center}

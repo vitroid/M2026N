@@ -11,7 +11,7 @@
 \usepackage{array}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{doi}
@@ -147,29 +147,33 @@ Scheme~1 summarizes the dependency flow connecting inputs, $(T, P)$ reference qu
   outbox/.style={box, fill=orange!10, draw=orange!60!black},
   arr/.style={-{Stealth[length=4.5pt,width=3.5pt]}, line width=0.65pt, draw=black!75}
 ]
-  \node[input, text width=4.4cm] (d1) {9-cage $f_{k,c}(T)$\\+ pure $Q_2 / P_{\mathrm{diss}}$ anchors};
-  \node[input, text width=4.4cm, right=0.55cm of d1] (d2) {Empty lattice $\mu_e^S(P_0), V_m^S$\\and water/ice constants};
-  \node[input, text width=4.4cm, right=0.55cm of d2] (d3) {NIST critical constants\\$(T_c, P_c, \omega),\; k_{ij}=0$};
+  \node[input, text width=3.4cm] (tp) {Input state $(T, P)$};
 
-  \node[input, text width=3.2cm, below=0.45cm of d2] (tp) {Input state $(T, P)$};
+  \node[input, text width=4.2cm, minimum height=1.05cm, below=0.55cm of tp] (d2) {Empty lattice $\mu_e^S(P_0), V_m^S$\\and water/ice constants};
+  \node[input, text width=4.2cm, minimum height=1.05cm, left=0.65cm of d2] (d1) {9-cage $f_{k,c}(T)$\\+ pure $Q_2 / P_{\mathrm{diss}}$ anchors};
+  \node[input, text width=4.2cm, minimum height=1.05cm, right=0.65cm of d2] (d3) {NIST critical constants\\$(T_c, P_c, \omega),\; k_{ij}=0$};
 
-  \node[stage, text width=4.4cm, below=1.45cm of d1] (s1) {Langmuir constants $C_{c,k}(T)$\\(depends on $T$ only)};
-  \node[stage, text width=4.4cm, below=1.45cm of d2] (s2) {Eq.~\eqref{eq:mue}: $\mu_e^S(P)$\\Eq.~\eqref{eq:muw}: $\mu_w^W(T,P)$};
-  \node[stage, text width=4.4cm, below=1.45cm of d3] (s3) {PR-EOS + lower convex hull\\$\mathcal{C}_F(T,P),\; s_F(\theta),$ VLE pinch};
+  \node[stage, text width=4.2cm, minimum height=1.05cm, below=0.55cm of d2] (s2) {Eq.~\eqref{eq:mue}: $\mu_e^S(P)$\\Eq.~\eqref{eq:muw}: $\mu_w^W(T,P)$};
+  \node[stage, text width=4.2cm, minimum height=1.05cm] (s1) at (d1 |- s2) {Langmuir constants $C_{c,k}(T)$\\(depends on $T$ only)};
+  \node[stage, text width=4.2cm, minimum height=1.05cm] (s3) at (d3 |- s2) {PR-EOS + lower convex hull\\$\mathcal{C}_F(T,P),\; s_F(\theta),$ VLE pinch};
 
-  \node[stage, text width=6.2cm, below=0.75cm of s2, xshift=-2.3cm] (fval) {Eq.~\eqref{eq:dmuh}: compare $\Phi^S(T,P,f_1,f_2)$\\Locate boundaries and triple point};
-  \node[outbox, text width=5.6cm, right=0.7cm of fval] (map) {Eq.~\eqref{eq:comp}: map to $(r_1^S, r_2^S), r^S, z_2^S$\\Polygons, bands, tie-triangle (Table~\ref{tab:calc_modes})};
+  \node[stage, text width=8.6cm, below=0.70cm of s2] (fval) {Eq.~\eqref{eq:dmuh}: compare $\Phi^S(T,P,f_1,f_2)$\\Locate boundaries and triple point};
+  \node[outbox, text width=8.6cm, below=0.50cm of fval] (map) {Eq.~\eqref{eq:comp}: map to $(r_1^S, r_2^S), r^S, z_2^S$\\Polygons, bands, tie-triangle (Table~\ref{tab:calc_modes})};
 
+  % Fixed inputs -> Stage 1
   \draw[arr] (d1.south) -- (s1.north);
-  \draw[arr] ([xshift=-1.95cm]d2.south) -- ([xshift=-1.95cm]s2.north);
+  \draw[arr] (d2.south) -- (s2.north);
   \draw[arr] (d3.south) -- (s3.north);
-  \draw[arr] (tp.west) -| ([xshift=0.9cm]s1.north);
-  \draw[arr] (tp.south) -- (s2.north);
-  \draw[arr] (tp.east) -| ([xshift=-0.9cm]s3.north);
-  \draw[arr] (s1.south) -- ++(0,-0.32) -| ([xshift=-1.6cm]fval.north);
-  \draw[arr] (s2.south) -- ++(0,-0.32) -| (fval.north);
-  \draw[arr] (s3.south) -- ++(0,-0.32) -| ([xshift=1.8cm]fval.north);
-  \draw[arr] (fval) -- (map);
+  % Input state (T, P) -> Stage 1 (planar, zero crossings)
+  \draw[arr] (tp.west) -| ([xshift=-0.35cm]d1.west) |- (s1.west);
+  \draw[arr] (tp.south) -- ++(0,-0.22) -| ($(d1.east)!0.5!(d2.west)$) |- (s2.west);
+  \draw[arr] (tp.east) -| ([xshift=0.35cm]d3.east) |- (s3.east);
+  % Stage 1 -> Stage 2
+  \draw[arr] (s1.south) -- ++(0,-0.32) -| ([xshift=-2.8cm]fval.north);
+  \draw[arr] (s2.south) -- (fval.north);
+  \draw[arr] (s3.south) -- ++(0,-0.32) -| ([xshift=2.8cm]fval.north);
+  % Stage 2 -> Output
+  \draw[arr] (fval.south) -- (map.north);
 \end{tikzpicture}\\[4pt]
 {\small\textbf{Scheme 1.} Computational flow linking fixed inputs, $(T, P)$ reference quantities, PR-EOS + VLE fluid boundaries, and evaluation/mapping via Eqs.~\eqref{eq:dmuh} and~\eqref{eq:comp}.}
 \end{center}
